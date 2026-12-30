@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Echo Yu · 学术坐标系</title>
+  <meta name="description" content="Echo Yu 个人学术主页与「学术坐标系」图情前沿专栏：持续追踪中文 CSSCI 核心与海外 Q1 顶刊。" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#column" class="brand" id="brandLink">
+        <span class="brand-mark" aria-hidden="true">EY</span>
+        <span class="brand-text">
+          <strong id="brandName">Echo Yu</strong>
+          <small id="brandSub">学术坐标系</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-btn is-active" data-view="column">学术坐标系</button>
+        <button class="nav-btn" data-view="topics">专题索引</button>
+        <button class="nav-btn" data-view="research">论文·课题·教学</button>
+        <button class="nav-btn" data-view="about">关于</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="readingListBtn" title="查看已标记想精读的论文">
+          <span aria-hidden="true">★</span>
+          <span class="btn-label">精读夹</span>
+          <span class="count-pill" id="starCount">0</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" title="切换浅色/深色阅读模式" aria-label="切换阅读模式">
+          <span id="themeIcon">◐</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 顶部学术名片与数据概览（仅在专栏首页展示） -->
+    <section class="hero-card" id="heroSection">
+      <div class="hero-body">
+        <p class="eyebrow" id="heroEyebrow">ACADEMIC COORDINATES · LIS FRONTIER</p>
+        <h1 class="hero-title" id="heroTitle">Echo Yu · 学术坐标系</h1>
+        <p class="hero-bio" id="heroBio"></p>
+        <div class="interest-tags" id="interestTags"></div>
+      </div>
+      <div class="hero-stats" id="heroStats"></div>
+    </section>
+
+    <!-- 视图 1：前沿专栏（每日粗读 + 检索筛选） -->
+    <section class="view-panel is-active" id="view-column">
+      <div class="issue-strip-wrap">
+        <span class="strip-label">按期次</span>
+        <div class="issue-strip" id="issueStrip"></div>
+      </div>
+
+      <div class="issue-banner" id="issueBanner" hidden></div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="搜索题名、作者、期刊、关键词或摘要内容…"
+            autocomplete="off"
+          />
+          <button class="clear-btn" id="clearSearchBtn" hidden aria-label="清空搜索">×</button>
+        </div>
+
+        <div class="filter-controls">
+          <div class="segmented" id="trackSegment" role="group" aria-label="刊源轨道筛选">
+            <button class="seg-btn is-active" data-track="all">全部</button>
+            <button class="seg-btn" data-track="cssci">中文 CSSCI</button>
+            <button class="seg-btn" data-track="overseas">海外 Q1</button>
+          </div>
+
+          <button class="toggle-chip" id="starredOnlyBtn" aria-pressed="false">★ 仅看精读夹</button>
+          <button class="toggle-chip" id="expandAllBtn" aria-pressed="false">展开全部摘要</button>
+          <button class="toggle-chip" id="exportStarsBtn" hidden>导出精读清单 (.md)</button>
+        </div>
+      </div>
+
+      <div class="topic-pills" id="topicPills"></div>
+
+      <div class="results-meta">
+        <span id="resultsCount"></span>
+        <span class="meta-hint" id="backfillHint"></span>
+      </div>
+
+      <div class="paper-list" id="paperList"></div>
+
+      <div class="issue-closing" id="issueClosing" hidden></div>
+    </section>
+
+    <!-- 视图 2：专题索引（矩阵卡片 + 全量速查表） -->
+    <section class="view-panel" id="view-topics">
+      <div class="section-head">
+        <h2>专题知识矩阵</h2>
+        <p>按四大核心议题与综合前沿归档，点击任意专题卡片可直接进入对应筛选视图。</p>
+      </div>
+      <div class="topic-grid" id="topicGrid"></div>
+
+      <div class="section-head table-head">
+        <h3>全量文献速查表</h3>
+        <p>与本地 <code>专题精读总索引.md</code> 保持同步，按发表日期倒序排列。</p>
+      </div>
+      <div class="table-wrap">
+        <table class="index-table">
+          <thead>
+            <tr>
+              <th>发表日期</th>
+              <th>轨道</th>
+              <th>所属专题</th>
+              <th>期刊</th>
+              <th>中文题名 / 核心结论</th>
+              <th>链接</th>
+            </tr>
+          </thead>
+          <tbody id="indexTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 视图 3：论文 · 课题 · 教学（预留学术档案板块） -->
+    <section class="view-panel" id="view-research">
+      <div class="section-head">
+        <h2>研究、课题与教学</h2>
+        <p>用于集中展示代表性学术论文、科研项目与教学实践；当前为预留结构，后续可在配置文件中随时增补。</p>
+      </div>
+      <div class="reserved-grid" id="reservedGrid"></div>
+    </section>
+
+    <!-- 视图 4：关于 -->
+    <section class="view-panel" id="view-about">
+      <div class="about-layout">
+        <article class="about-card">
+          <h2>关于本站</h2>
+          <p id="aboutBio"></p>
+          <h3>主要关注方向</h3>
+          <ul class="clean-list" id="aboutInterests"></ul>
+          <h3>专栏采集与核验原则</h3>
+          <ul class="clean-list" id="aboutMethodology"></ul>
+        </article>
+
+        <aside class="about-side">
+          <div class="side-box">
+            <h3>归档概况</h3>
+            <dl class="kv-list" id="aboutStats"></dl>
+          </div>
+          <div class="side-box" id="aboutLinksBox">
+            <h3>公开链接</h3>
+            <div id="aboutLinks"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footerCopy"></p>
+      <p class="footer-note">所有解读严格忠实于已核验中英文原始摘要；正式论文援引请核读 DOI 或知网原文。</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/site_data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

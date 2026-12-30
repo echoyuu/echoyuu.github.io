@@ -936,7 +936,19 @@
       })
       .join("");
 
-    svg.innerHTML = `${bgHtml}<g class="edges-layer">${edgesHtml}</g><g class="nodes-layer">${nodesHtml}</g>`;
+    svg.innerHTML = `<rect class="graph-bg-hit" x="0" y="0" width="820" height="560" fill="transparent" />${bgHtml}<g class="edges-layer">${edgesHtml}</g><g class="nodes-layer">${nodesHtml}</g>`;
+
+    const bgHit = svg.querySelector(".graph-bg-hit");
+    if (bgHit) {
+      bgHit.addEventListener("click", () => {
+        if (state.graph.selectedId !== null) {
+          state.graph.selectedId = null;
+          state.graph.hoveredId = null;
+          renderRelationSvg();
+          renderGraphInspector();
+        }
+      });
+    }
 
     // Bind pointer interactions (hover, click, drag)
     svg.querySelectorAll(".graph-node").forEach((g) => {
@@ -1219,7 +1231,7 @@
         <article class="bridge-card">
           <div class="bridge-reason-bar">
             <span>✦ ${esc(e.reason)}</span>
-            <span style="font-family:var(--font-mono);opacity:0.8;">关联度 ${e.score}</span>
+            <span class="bridge-score">关联度 ${e.score}</span>
           </div>
           <div class="bridge-pair">
             <button class="bridge-side" data-jump-bridge="${esc(cn.id)}">

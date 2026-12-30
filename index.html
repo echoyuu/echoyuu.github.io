@@ -4,14 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Echo Yu · 学术坐标系</title>
-  <meta name="description" content="Echo Yu 个人学术主页与「学术坐标系」图情前沿专栏：持续追踪中文 CSSCI 核心与海外 Q1 顶刊。" />
+  <meta name="description" content="Echo Yu 个人学术主页与「学术坐标系」图情前沿观察站：持续追踪中文 CSSCI 核心与海外 Q1 顶刊，构建跨语种文献关联图谱。" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a href="#column" class="brand" id="brandLink">
-        <span class="brand-mark" aria-hidden="true">EY</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="brand-reticle" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="7" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"/>
+            <line x1="18" y1="3" x2="18" y2="8" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+            <line x1="18" y1="28" x2="18" y2="33" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+            <line x1="3" y1="18" x2="8" y2="18" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+            <line x1="28" y1="18" x2="33" y2="18" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+          </svg>
+          <span class="brand-initials" id="brandInitials">EY</span>
+        </span>
         <span class="brand-text">
           <strong id="brandName">Echo Yu</strong>
           <small id="brandSub">学术坐标系</small>
@@ -19,7 +28,11 @@
       </a>
 
       <nav class="main-nav" aria-label="主导航">
-        <button class="nav-btn is-active" data-view="column">学术坐标系</button>
+        <button class="nav-btn is-active" data-view="column">前沿专栏</button>
+        <button class="nav-btn" data-view="graph">
+          <span>关系图谱</span>
+          <span class="nav-dot" aria-hidden="true"></span>
+        </button>
         <button class="nav-btn" data-view="topics">专题索引</button>
         <button class="nav-btn" data-view="research">论文·课题·教学</button>
         <button class="nav-btn" data-view="about">关于</button>
@@ -31,7 +44,7 @@
           <span class="btn-label">精读夹</span>
           <span class="count-pill" id="starCount">0</span>
         </button>
-        <button class="icon-btn" id="themeToggle" title="切换浅色/深色阅读模式" aria-label="切换阅读模式">
+        <button class="icon-btn theme-btn" id="themeToggle" title="切换浅色/深色阅读模式" aria-label="切换阅读模式">
           <span id="themeIcon">◐</span>
         </button>
       </div>
@@ -39,18 +52,50 @@
   </header>
 
   <main class="container main-content">
-    <!-- 顶部学术名片与数据概览（仅在专栏首页展示） -->
+    <!-- 顶部学术坐标报头（仅在专栏首页展示） -->
     <section class="hero-card" id="heroSection">
+      <svg class="hero-grid-bg" viewBox="0 0 420 260" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-opacity="0.08" stroke-width="1">
+          <line x1="60" y1="0" x2="60" y2="260"/>
+          <line x1="140" y1="0" x2="140" y2="260"/>
+          <line x1="220" y1="0" x2="220" y2="260"/>
+          <line x1="300" y1="0" x2="300" y2="260"/>
+          <line x1="380" y1="0" x2="380" y2="260"/>
+          <line x1="0" y1="50" x2="420" y2="50"/>
+          <line x1="0" y1="130" x2="420" y2="130"/>
+          <line x1="0" y1="210" x2="420" y2="210"/>
+        </g>
+        <circle cx="300" cy="130" r="72" stroke="currentColor" stroke-opacity="0.09" stroke-dasharray="3 4"/>
+        <circle cx="300" cy="130" r="118" stroke="currentColor" stroke-opacity="0.055"/>
+        <circle cx="300" cy="130" r="4" fill="currentColor" fill-opacity="0.16"/>
+        <circle cx="248" cy="86" r="3" fill="#A63A3A" fill-opacity="0.35"/>
+        <circle cx="354" cy="96" r="3" fill="#1B6456" fill-opacity="0.35"/>
+        <circle cx="332" cy="182" r="2.5" fill="#9E6E23" fill-opacity="0.4"/>
+        <path d="M248 86 Q298 106 354 96" stroke="#9E6E23" stroke-opacity="0.28" stroke-width="1.2"/>
+        <path d="M300 130 Q320 156 332 182" stroke="currentColor" stroke-opacity="0.14" stroke-width="1"/>
+      </svg>
+
       <div class="hero-body">
-        <p class="eyebrow" id="heroEyebrow">ACADEMIC COORDINATES · LIS FRONTIER</p>
+        <div class="hero-eyebrow-row">
+          <p class="eyebrow" id="heroEyebrow">ACADEMIC COORDINATES · LIS FRONTIER</p>
+          <span class="live-pill" id="heroUpdated">每日 09:00 自动更新</span>
+        </div>
         <h1 class="hero-title" id="heroTitle">Echo Yu · 学术坐标系</h1>
         <p class="hero-bio" id="heroBio"></p>
         <div class="interest-tags" id="interestTags"></div>
+        <div class="hero-cta-row">
+          <button class="cta-primary" id="heroOpenGraphBtn">探索文献关系图谱 →</button>
+          <button class="cta-ghost" id="heroOpenTopicsBtn">查看中外选题矩阵</button>
+        </div>
       </div>
-      <div class="hero-stats" id="heroStats"></div>
+
+      <div class="hero-right">
+        <div class="hero-stats" id="heroStats"></div>
+        <div class="track-balance-box" id="heroTrackBalance"></div>
+      </div>
     </section>
 
-    <!-- 视图 1：前沿专栏（每日粗读 + 检索筛选） -->
+    <!-- 视图 1：前沿专栏（每日粗读 + 检索筛选 + 卡片内关联脉络） -->
     <section class="view-panel is-active" id="view-column">
       <div class="issue-strip-wrap">
         <span class="strip-label">按期次</span>
@@ -59,32 +104,36 @@
 
       <div class="issue-banner" id="issueBanner" hidden></div>
 
-      <div class="filter-bar">
-        <div class="search-box">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="搜索题名、作者、期刊、关键词或摘要内容…"
-            autocomplete="off"
-          />
-          <button class="clear-btn" id="clearSearchBtn" hidden aria-label="清空搜索">×</button>
-        </div>
-
-        <div class="filter-controls">
-          <div class="segmented" id="trackSegment" role="group" aria-label="刊源轨道筛选">
-            <button class="seg-btn is-active" data-track="all">全部</button>
-            <button class="seg-btn" data-track="cssci">中文 CSSCI</button>
-            <button class="seg-btn" data-track="overseas">海外 Q1</button>
+      <div class="filter-panel">
+        <div class="filter-bar">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="搜索题名、作者、期刊、关键词、概念或摘要…"
+              autocomplete="off"
+            />
+            <button class="clear-btn" id="clearSearchBtn" hidden aria-label="清空搜索">×</button>
           </div>
 
-          <button class="toggle-chip" id="starredOnlyBtn" aria-pressed="false">★ 仅看精读夹</button>
-          <button class="toggle-chip" id="expandAllBtn" aria-pressed="false">展开全部摘要</button>
-          <button class="toggle-chip" id="exportStarsBtn" hidden>导出精读清单 (.md)</button>
-        </div>
-      </div>
+          <div class="filter-controls">
+            <div class="segmented" id="trackSegment" role="group" aria-label="刊源轨道筛选">
+              <button class="seg-btn is-active" data-track="all">全部</button>
+              <button class="seg-btn" data-track="cssci">中文 CSSCI</button>
+              <button class="seg-btn" data-track="overseas">海外 Q1</button>
+            </div>
 
-      <div class="topic-pills" id="topicPills"></div>
+            <button class="toggle-chip" id="starredOnlyBtn" aria-pressed="false">★ 精读夹</button>
+            <button class="toggle-chip" id="expandAllBtn" aria-pressed="false">展开全部摘要</button>
+            <button class="toggle-chip" id="exportStarsBtn" hidden>导出精读清单 (.md)</button>
+          </div>
+        </div>
+
+        <div class="topic-pills" id="topicPills"></div>
+
+        <div class="active-filter-bar" id="activeFilterBar" hidden></div>
+      </div>
 
       <div class="results-meta">
         <span id="resultsCount"></span>
@@ -96,13 +145,86 @@
       <div class="issue-closing" id="issueClosing" hidden></div>
     </section>
 
-    <!-- 视图 2：专题索引（矩阵卡片 + 全量速查表） -->
+    <!-- 视图 2：关系图谱（交互式学术坐标网络 + 洞察面板 + 中外双轨雷达） -->
+    <section class="view-panel" id="view-graph">
+      <div class="section-head graph-head">
+        <div>
+          <p class="eyebrow">KNOWLEDGE CONSTELLATION · BILINGUAL LINKING</p>
+          <h2>文献关系图谱与中外呼应脉络</h2>
+          <p>基于受控双语概念词表、研究方法轴与同刊脉络自动计算每篇文献之间的可核验关联；每日 9:00 新文入库后自动生长。</p>
+        </div>
+        <div class="graph-summary-pills" id="graphSummaryPills"></div>
+      </div>
+
+      <div class="graph-toolbar">
+        <div class="segmented" id="graphModeSegment" role="group" aria-label="关系图谱过滤模式">
+          <button class="seg-btn is-active" data-mode="all">全部强关联</button>
+          <button class="seg-btn" data-mode="bilingual">仅看中外呼应</button>
+          <button class="seg-btn" data-mode="method">方法共鸣</button>
+        </div>
+
+        <div class="graph-toolbar-right">
+          <button class="toggle-chip is-active" id="toggleGraphLabelsBtn" aria-pressed="true">显示短标题</button>
+          <button class="toggle-chip" id="resetGraphBtn">重置聚焦</button>
+        </div>
+      </div>
+
+      <div class="concept-filter-strip" id="graphConceptStrip"></div>
+
+      <div class="graph-workspace">
+        <div class="graph-stage-card">
+          <div class="graph-canvas-wrap" id="graphCanvasWrap">
+            <svg id="relationSvg" class="relation-svg" viewBox="0 0 820 560" role="img" aria-label="文献关系网络图谱"></svg>
+            <div class="graph-tooltip" id="graphTooltip" hidden></div>
+          </div>
+          <div class="graph-legend">
+            <span class="legend-item"><i class="dot dot-cssci"></i>中文 CSSCI</span>
+            <span class="legend-item"><i class="dot dot-overseas"></i>海外 Q1</span>
+            <span class="legend-item"><i class="line line-bridge"></i>中外呼应</span>
+            <span class="legend-item"><i class="line line-concept"></i>概念共振</span>
+            <span class="legend-item"><i class="line line-method"></i>方法/同题</span>
+            <span class="legend-hint">点击节点看关系解读 · 可拖动微调位置</span>
+          </div>
+        </div>
+
+        <aside class="inspector-card" id="graphInspector">
+          <!-- 动态渲染选中节点的关系洞察 -->
+        </aside>
+      </div>
+
+      <!-- 中外双轨概念热度与选题盲区雷达 -->
+      <section class="analysis-block">
+        <div class="section-head">
+          <h3>中外双轨概念雷达与选题盲区</h3>
+          <p>对比同一概念轴下中文 CSSCI 与海外 Q1 的分布密度，快速识别「中外共振热点」与「单侧空白选题机会」；点击任意概念行即可在图谱中聚焦。</p>
+        </div>
+        <div class="concept-radar-grid" id="conceptRadarGrid"></div>
+      </section>
+
+      <!-- 精选：中外呼应对照微专题 -->
+      <section class="analysis-block">
+        <div class="section-head">
+          <h3>精选 · 中外呼应对照卡（CSSCI ↔ 海外 Q1）</h3>
+          <p>自动配对研究问题、概念或方法高度呼应的中英文顶刊文献，适合快速串联综述脉络与对比国内外研究范式。</p>
+        </div>
+        <div class="bridge-cards-grid" id="bilingualBridgesGrid"></div>
+      </section>
+    </section>
+
+    <!-- 视图 3：专题索引（矩阵卡片 + 方法分布 + 全量速查表） -->
     <section class="view-panel" id="view-topics">
       <div class="section-head">
+        <p class="eyebrow">THEMATIC ARCHIVE · FULL INDEX</p>
         <h2>专题知识矩阵</h2>
         <p>按四大核心议题与综合前沿归档，点击任意专题卡片可直接进入对应筛选视图。</p>
       </div>
       <div class="topic-grid" id="topicGrid"></div>
+
+      <div class="section-head table-head">
+        <h3>研究方法谱系</h3>
+        <p>从已归档文献中自动识别的主要实证与分析方法分布，点击任意方法可直接筛选对应文献。</p>
+      </div>
+      <div class="method-grid" id="methodGrid"></div>
 
       <div class="section-head table-head">
         <h3>全量文献速查表</h3>
@@ -116,7 +238,7 @@
               <th>轨道</th>
               <th>所属专题</th>
               <th>期刊</th>
-              <th>中文题名 / 核心结论</th>
+              <th>中文题名 / 核心结论 / 概念坐标</th>
               <th>链接</th>
             </tr>
           </thead>
@@ -125,24 +247,26 @@
       </div>
     </section>
 
-    <!-- 视图 3：论文 · 课题 · 教学（预留学术档案板块） -->
+    <!-- 视图 4：论文 · 课题 · 教学（预留学术档案板块） -->
     <section class="view-panel" id="view-research">
       <div class="section-head">
+        <p class="eyebrow">SCHOLARLY PORTFOLIO</p>
         <h2>研究、课题与教学</h2>
-        <p>用于集中展示代表性学术论文、科研项目与教学实践；当前为预留结构，后续可在配置文件中随时增补。</p>
+        <p>用于集中展示代表性学术论文、科研项目与教学实践；当前为预留结构，后续可在 <code>config/site_profile.json</code> 中随时增补。</p>
       </div>
       <div class="reserved-grid" id="reservedGrid"></div>
     </section>
 
-    <!-- 视图 4：关于 -->
+    <!-- 视图 5：关于 -->
     <section class="view-panel" id="view-about">
       <div class="about-layout">
         <article class="about-card">
+          <p class="eyebrow">ABOUT THIS OBSERVATORY</p>
           <h2>关于本站</h2>
           <p id="aboutBio"></p>
           <h3>主要关注方向</h3>
           <ul class="clean-list" id="aboutInterests"></ul>
-          <h3>专栏采集与核验原则</h3>
+          <h3>专栏采集、关联计算与核验原则</h3>
           <ul class="clean-list" id="aboutMethodology"></ul>
         </article>
 
@@ -163,7 +287,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p id="footerCopy"></p>
-      <p class="footer-note">所有解读严格忠实于已核验中英文原始摘要；正式论文援引请核读 DOI 或知网原文。</p>
+      <p class="footer-note">所有解读与文献关联均基于已核验中英文原始摘要及受控概念词表自动生成；正式论文援引请核读 DOI 或知网原文。</p>
     </div>
   </footer>
 

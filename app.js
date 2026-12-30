@@ -6,14 +6,28 @@
 
   const state = {
     data: null,
+    paperMap: new Map(),
+    conceptMap: new Map(),
+    methodMap: new Map(),
     view: "column",
     issueDate: "all",
     track: "all",
     topic: "all",
+    concept: "all",
+    method: "all",
     query: "",
     starredOnly: false,
     expandAll: false,
-    starred: new Set()
+    starred: new Set(),
+    graph: {
+      mode: "all",
+      concept: "all",
+      selectedId: null,
+      hoveredId: null,
+      showLabels: true,
+      positions: new Map(),
+      initialized: false
+    }
   };
 
   function loadStars() {
@@ -79,6 +93,28 @@
     return parts.length > 1 ? parts[1] : bucket;
   }
 
+  function shortNodeTitle(p) {
+    const raw = String(p.zh_title || p.title || "")
+      .replace(/^(面向|基于|借助|从|迈向|论|浅析)/, "")
+      .replace(/[：:——].*$/, "")
+      .trim();
+    const text = raw.length >= 5 ? raw : String(p.zh_title || p.title || "");
+    return text.length > 11 ? `${text.slice(0, 11)}…` : text;
+  }
+
+  function relationLabel(type) {
+    if (type === "bilingual_bridge") return "中外呼应";
+    if (type === "concept_cluster") return "概念共振";
+    if (type === "method_echo") return "方法共鸣";
+    return "同题脉络";
+  }
+
+  function relationTagClass(type) {
+    if (type === "bilingual_bridge") return "rel-tag-bridge";
+    if (type === "concept_cluster") return "rel-tag-concept";
+    return "rel-tag-method";
+  }
+
   function formatCitation(p) {
     const authors = (p.authors || []).join(", ");
     const year = String(p.publication_date || p.digest_date || "").slice(0, 4);
@@ -112,11 +148,72 @@
     });
     const hero = document.getElementById("heroSection");
     if (hero) hero.style.display = viewName === "column" ? "" : "none";
+
+    if (viewName === "graph") {
+      ensureGraphInitialized();
+      renderGraphView();
+    }
   }
 
+  function jumpToPaperCard(paperId) {
+    state.issueDate = "all";
+    state.track = "all";
+    state.topic = "all";
+    state.concept = "all";
+    state.method = "all";
+    state.query = "";
+    state.starredOnly = false;
+    const searchInput = document.getElementById("searchInput");
+    if (searchInput) searchInput.value = "";
+    const clearBtn = document.getElementById("clearSearchBtn");
+    if (clearBtn) clearBtn.hidden = true;
+    updateTrackButtons();
+    updateStarUI();
+    renderIssueStrip();
+    renderTopicPills();
+    renderPapers();
+    setView("column");
+    requestAnimationFrame(() => {
+      const card = document.getElementById(`paper-${paperId}`);
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.remove("is-pulse");
+        void card.offsetWidth;
+        card.classList.add("is-pulse");
+      }
+    });
+  }
+
+  function openPaperInGraph(paperId) {
+    state.graph.mode = "all";
+    state.graph.concept = "all";
+    state.graph.selectedId = paperId;
+    setView("graph");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function filterColumnByConcept(conceptId) {
+    state.concept = state.concept === conceptId ? "all" : conceptId;
+    state.issueDate = "all";
+    setView("column");
+    renderIssueStrip();
+    renderPapers();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function filterColumnByMethod(methodId) {
+    state.method = state.method === methodId ? "all" : methodId;
+    state.issueDate = "all";
+    setView("column");
+    renderIssueStrip();
+    renderPapers();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ==================== Profile & Hero ==================== */
   function renderProfileAndStats() {
-    const { profile, stats } = state.data;
-    document.title = profile.site_title || "图情前沿观察";
+    const { profile, stats, relations } = state.data;
+    document.title = profile.site_title || "Echo Yu · 学术坐标系";
 
     const initials = String(profile.owner_name || "EY")
       .split(/\s+/)
@@ -124,13 +221,20 @@
       .join("")
       .slice(0, 2)
       .toUpperCase();
-    const mark = document.querySelector(".brand-mark");
+    const mark = document.getElementById("brandInitials");
     if (mark) mark.textContent = initials || "EY";
 
     document.getElementById("brandName").textContent = profile.owner_name || "Echo Yu";
-    document.getElementById("brandSub").textContent = profile.column_name || "图情前沿观察";
-    document.getElementById("heroTitle").textContent = profile.site_title || "图情前沿观察";
+    document.getElementById("brandSub").textContent = profile.column_name || "学术坐标系";
+    document.getElementById("heroTitle").textContent = profile.site_title || "Echo Yu · 学术坐标系";
     document.getElementById("heroBio").textContent = profile.column_tagline || profile.bio || "";
+
+    const updatedEl = document.getElementById("heroUpdated");
+    if (updatedEl) {
+      updatedEl.textContent = stats.latest_digest_date
+        ? `最近同步 ${stats.latest_digest_date} · 每日 09:00 自动更新`
+        : "每日 09:00 自动更新";
+    }
 
     const topicMapping = state.data.topic_order || [];
     const tagsWrap = document.getElementById("interestTags");
@@ -154,24 +258,42 @@
       });
     });
 
+    const edgeCount = relations?.stats?.edge_count ?? 0;
+    const bridgeCount = relations?.bilingual_bridges?.length ?? 0;
+
     document.getElementById("heroStats").innerHTML = `
-      <div class="stat-box"><span class="stat-num">${stats.total_papers}</span><span class="stat-label">累计归档</span></div>
-      <div class="stat-box"><span class="stat-num">${stats.cssci_count}</span><span class="stat-label">中文 CSSCI</span></div>
-      <div class="stat-box"><span class="stat-num">${stats.overseas_count}</span><span class="stat-label">海外 Q1</span></div>
-      <div class="stat-box"><span class="stat-num">${stats.issue_count}</span><span class="stat-label">更新期次</span></div>
+      <div class="stat-box"><span class="stat-num">${stats.total_papers}</span><span class="stat-label">累计归档文献</span></div>
+      <div class="stat-box"><span class="stat-num">${stats.journal_count}</span><span class="stat-label">覆盖核心期刊</span></div>
+      <div class="stat-box"><span class="stat-num">${edgeCount}</span><span class="stat-label">自动识别关联</span></div>
+      <div class="stat-box is-gold"><span class="stat-num">${bridgeCount}</span><span class="stat-label">中外呼应精选</span></div>
+    `;
+
+    const total = Math.max(1, stats.total_papers);
+    const cnPct = Math.round((stats.cssci_count / total) * 100);
+    const enPct = 100 - cnPct;
+    document.getElementById("heroTrackBalance").innerHTML = `
+      <div class="balance-head">
+        <span><strong style="color:var(--cssci)">中文 CSSCI</strong> ${stats.cssci_count} 篇 (${cnPct}%)</span>
+        <span><strong style="color:var(--overseas)">海外 Q1</strong> ${stats.overseas_count} 篇 (${enPct}%)</span>
+      </div>
+      <div class="balance-bar">
+        <span class="balance-cssci" style="width:${cnPct}%"></span>
+        <span class="balance-overseas" style="width:${enPct}%"></span>
+      </div>
     `;
 
     const backfillHint = document.getElementById("backfillHint");
     if (backfillHint) {
       backfillHint.textContent = stats.overseas_backfill_month
-        ? `最近更新：${stats.latest_digest_date} ｜ 海外回溯至 ${stats.overseas_backfill_month}`
-        : `最近更新：${stats.latest_digest_date}`;
+        ? `共 ${stats.issue_count} 期 ｜ 海外回溯至 ${stats.overseas_backfill_month}`
+        : `共 ${stats.issue_count} 期`;
     }
 
     document.getElementById("footerCopy").textContent =
-      `© ${new Date().getFullYear()} ${profile.owner_name || "Echo Yu"} · ${profile.column_name || "图情前沿观察"}`;
+      `© ${new Date().getFullYear()} ${profile.owner_name || "Echo Yu"} · ${profile.column_name || "学术坐标系"}`;
   }
 
+  /* ==================== View 1: Column ==================== */
   function renderIssueStrip() {
     const strip = document.getElementById("issueStrip");
     const issues = state.data.issues || [];
@@ -217,14 +339,49 @@
     });
   }
 
+  function renderActiveFilterBar() {
+    const bar = document.getElementById("activeFilterBar");
+    const chips = [];
+    if (state.concept !== "all") {
+      const c = state.conceptMap.get(state.concept);
+      chips.push(
+        `<span class="active-tag">概念轴：${esc(c ? c.label : state.concept)} <button data-clear-filter="concept" aria-label="清除概念筛选">×</button></span>`
+      );
+    }
+    if (state.method !== "all") {
+      const m = state.methodMap.get(state.method);
+      chips.push(
+        `<span class="active-tag">方法轴：${esc(m ? m.label : state.method)} <button data-clear-filter="method" aria-label="清除方法筛选">×</button></span>`
+      );
+    }
+    if (!chips.length) {
+      bar.hidden = true;
+      bar.innerHTML = "";
+      return;
+    }
+    bar.hidden = false;
+    bar.innerHTML = `<span>当前叠加筛选：</span>${chips.join("")}`;
+    bar.querySelectorAll("[data-clear-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.clearFilter === "concept") state.concept = "all";
+        if (btn.dataset.clearFilter === "method") state.method = "all";
+        renderPapers();
+      });
+    });
+  }
+
   function getFilteredPapers() {
     const q = state.query.trim().toLowerCase();
     return (state.data.papers || []).filter((p) => {
       if (state.issueDate !== "all" && p.digest_date !== state.issueDate) return false;
       if (state.track !== "all" && p.source_track !== state.track) return false;
       if (state.topic !== "all" && p.topic_bucket !== state.topic) return false;
+      if (state.concept !== "all" && !(p.concepts || []).includes(state.concept)) return false;
+      if (state.method !== "all" && !(p.methods || []).includes(state.method)) return false;
       if (state.starredOnly && !state.starred.has(p.id)) return false;
       if (q) {
+        const conceptNames = (p.concepts || []).map((id) => state.conceptMap.get(id)?.label || "").join(" ");
+        const methodNames = (p.methods || []).map((id) => state.methodMap.get(id)?.label || "").join(" ");
         const hay = [
           p.zh_title,
           p.title,
@@ -232,6 +389,8 @@
           (p.authors || []).join(" "),
           (p.institutions || []).join(" "),
           (p.keywords || []).join(" "),
+          conceptNames,
+          methodNames,
           p.one_sentence_tldr,
           p.takeaway,
           p.zh_abstract,
@@ -247,6 +406,7 @@
   }
 
   function renderPapers() {
+    renderActiveFilterBar();
     const listEl = document.getElementById("paperList");
     const countEl = document.getElementById("resultsCount");
     const bannerEl = document.getElementById("issueBanner");
@@ -257,7 +417,16 @@
         ? (state.data.issues || []).find((i) => i.digest_date === state.issueDate)
         : null;
 
-    if (activeIssue && !state.query && state.track === "all" && state.topic === "all" && !state.starredOnly) {
+    const cleanIssueView =
+      activeIssue &&
+      !state.query &&
+      state.track === "all" &&
+      state.topic === "all" &&
+      state.concept === "all" &&
+      state.method === "all" &&
+      !state.starredOnly;
+
+    if (cleanIssueView) {
       bannerEl.hidden = false;
       bannerEl.innerHTML = `
         <h2>${esc(activeIssue.title)}</h2>
@@ -278,7 +447,7 @@
     countEl.textContent = `当前显示 ${items.length} / ${state.data.stats.total_papers} 篇文献`;
 
     if (items.length === 0) {
-      listEl.innerHTML = `<div class="empty-state">未找到符合当前筛选条件的文献，请尝试清空搜索词或切换筛选标签。</div>`;
+      listEl.innerHTML = `<div class="empty-state">未找到符合当前筛选条件的文献，请尝试清空搜索词或重置筛选标签。</div>`;
       return;
     }
 
@@ -292,20 +461,68 @@
         const instStr = (p.institutions || []).length ? `（${p.institutions.join("；")}）` : "";
         const absLabel = isCssci ? "完整中文摘要原文（知网核验）" : "完整中文摘要精译（点击展开）";
         const absBody = isCssci ? p.abstract || p.zh_abstract : p.zh_abstract || p.abstract;
-        const primaryUrl = isCssci ? p.cnki_url || (p.doi ? `https://doi.org/${p.doi.replace(/^https?:\/\/doi\.org\//i, "")}` : "") : p.doi;
+        const primaryUrl = isCssci
+          ? p.cnki_url || (p.doi ? `https://doi.org/${p.doi.replace(/^https?:\/\/doi\.org\//i, "")}` : "")
+          : p.doi;
         const linkText = isCssci ? "知网题录 ↗" : "DOI 原文 ↗";
 
-        const highlightsHtml = (p.highlights || [])
-          .map((h) => `<li><strong>${esc(h.label)}：</strong>${esc(h.detail)}</li>`)
+        const conceptChipsHtml = (p.concepts || [])
+          .map((cid) => {
+            const c = state.conceptMap.get(cid);
+            if (!c) return "";
+            return `<button class="concept-chip" data-filter-concept="${esc(cid)}" title="按该概念轴筛选">${esc(c.short)}</button>`;
+          })
           .join("");
+
+        const methodChipsHtml = (p.methods || [])
+          .map((mid) => {
+            const m = state.methodMap.get(mid);
+            if (!m) return "";
+            return `<button class="method-chip" data-filter-method="${esc(mid)}" title="按该研究方法筛选">${esc(m.label)}</button>`;
+          })
+          .join("");
+
+        const highlightsHtml = (p.highlights || [])
+          .map(
+            (h, idx) =>
+              `<li><span class="hl-num">${String(idx + 1).padStart(2, "0")}</span><span><strong>${esc(h.label)}：</strong>${esc(h.detail)}</span></li>`
+          )
+          .join("");
+
+        const relatedList = (p.related || []).slice(0, 3).filter((r) => state.paperMap.has(r.id));
+        const relatedHtml = relatedList.length
+          ? `<div class="related-strip">
+              <div class="related-strip-head">
+                <span>关联脉络 · 与本文最相关的 ${relatedList.length} 篇文献</span>
+                <button class="related-graph-link" data-open-graph="${esc(p.id)}">在关系图谱中查看 →</button>
+              </div>
+              <div class="related-items">
+                ${relatedList
+                  .map((r) => {
+                    const peer = state.paperMap.get(r.id);
+                    const peerTrack = peer.source_track === "cssci" ? "cssci" : "overseas";
+                    return `<button class="related-item-btn ${r.is_bilingual_bridge ? "is-bridge" : ""}" data-jump-paper="${esc(peer.id)}">
+                      <div class="related-item-top">
+                        <span class="rel-track-dot ${peerTrack}"></span>
+                        <span class="rel-tag ${relationTagClass(r.relation_type)}">${relationLabel(r.relation_type)}</span>
+                        <span style="color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(peer.journal)}</span>
+                      </div>
+                      <div class="related-item-title">${esc(peer.zh_title || peer.title)}</div>
+                      <div class="related-item-reason">${esc(r.reason)}</div>
+                    </button>`;
+                  })
+                  .join("")}
+              </div>
+            </div>`
+          : "";
 
         const kwHtml = (p.keywords || [])
           .slice(0, 6)
-          .map((k) => `<span class="kw-chip">#${esc(k)}</span>`)
+          .map((k) => `<button class="kw-chip" data-search-kw="${esc(k)}">#${esc(k)}</button>`)
           .join("");
 
         return `
-        <article class="paper-card" id="paper-${esc(p.id)}">
+        <article class="paper-card ${isCssci ? "is-cssci" : "is-overseas"}" id="paper-${esc(p.id)}">
           <div class="card-top">
             <div class="badge-row">
               <span class="badge ${isCssci ? "badge-cssci" : "badge-overseas"}">${isCssci ? "中文 CSSCI" : "海外 Q1"}</span>
@@ -324,6 +541,8 @@
             <span class="paper-journal">${esc(p.journal)}<span style="font-weight:400;color:var(--text-muted)">（${esc(p.journal_tier)}）</span></span>
             ${authorsStr ? `<span>${esc(authorsStr)}${esc(instStr)}</span>` : ""}
           </div>
+
+          ${conceptChipsHtml || methodChipsHtml ? `<div class="concept-row">${conceptChipsHtml}${methodChipsHtml}</div>` : ""}
 
           ${p.one_sentence_tldr ? `<div class="tldr-box"><strong>30 秒核心结论：</strong>${esc(p.one_sentence_tldr)}</div>` : ""}
 
@@ -347,6 +566,8 @@
                 </details>`
               : ""
           }
+
+          ${relatedHtml}
 
           <div class="card-footer">
             <div class="kw-list">${kwHtml}</div>
@@ -377,21 +598,670 @@
 
     listEl.querySelectorAll("[data-cite-id]").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        const paper = state.data.papers.find((x) => x.id === btn.dataset.citeId);
+        const paper = state.paperMap.get(btn.dataset.citeId);
         if (!paper) return;
-        const text = formatCitation(paper);
         try {
-          await navigator.clipboard.writeText(text);
+          await navigator.clipboard.writeText(formatCitation(paper));
           showToast("已复制规范题录");
         } catch {
           showToast("复制失败，请手动选中复制");
         }
       });
     });
+
+    listEl.querySelectorAll("[data-jump-paper]").forEach((btn) => {
+      btn.addEventListener("click", () => jumpToPaperCard(btn.dataset.jumpPaper));
+    });
+
+    listEl.querySelectorAll("[data-open-graph]").forEach((btn) => {
+      btn.addEventListener("click", () => openPaperInGraph(btn.dataset.openGraph));
+    });
+
+    listEl.querySelectorAll("[data-filter-concept]").forEach((btn) => {
+      btn.addEventListener("click", () => filterColumnByConcept(btn.dataset.filterConcept));
+    });
+
+    listEl.querySelectorAll("[data-filter-method]").forEach((btn) => {
+      btn.addEventListener("click", () => filterColumnByMethod(btn.dataset.filterMethod));
+    });
+
+    listEl.querySelectorAll("[data-search-kw]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const kw = btn.dataset.searchKw;
+        state.query = kw;
+        const input = document.getElementById("searchInput");
+        if (input) input.value = kw;
+        const clearBtn = document.getElementById("clearSearchBtn");
+        if (clearBtn) clearBtn.hidden = false;
+        renderPapers();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
   }
 
+  /* ==================== View 2: Interactive SVG Relation Graph ==================== */
+  function hashSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i += 1) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0) / 4294967295;
+  }
+
+  function quadrantAnchor(topicBucket) {
+    const W = 820;
+    const H = 560;
+    if (topicBucket.startsWith("专题A")) return { x: W * 0.27, y: H * 0.28 };
+    if (topicBucket.startsWith("专题B")) return { x: W * 0.73, y: H * 0.28 };
+    if (topicBucket.startsWith("专题C")) return { x: W * 0.27, y: H * 0.73 };
+    if (topicBucket.startsWith("专题D")) return { x: W * 0.73, y: H * 0.73 };
+    return { x: W * 0.5, y: H * 0.52 };
+  }
+
+  function computeDeterministicLayout() {
+    const W = 820;
+    const H = 560;
+    const PAD_X = 76;
+    const PAD_Y = 58;
+    const papers = state.data.papers || [];
+    const edges = state.data.relations?.edges || [];
+
+    const nodes = papers.map((p, idx) => {
+      const anchor = quadrantAnchor(p.topic_bucket || "");
+      const angle = hashSeed(p.id + "a") * Math.PI * 2;
+      const rad = 32 + hashSeed(p.id + "r") * 78;
+      return {
+        id: p.id,
+        idx,
+        anchor,
+        x: Math.min(W - PAD_X, Math.max(PAD_X, anchor.x + Math.cos(angle) * rad)),
+        y: Math.min(H - PAD_Y, Math.max(PAD_Y, anchor.y + Math.sin(angle) * rad)),
+        vx: 0,
+        vy: 0
+      };
+    });
+
+    const nodeById = new Map(nodes.map((n) => [n.id, n]));
+
+    // Deterministic force-directed simulation seeded by topic quadrants
+    for (let iter = 0; iter < 180; iter += 1) {
+      const alpha = 1 - iter / 180;
+
+      // Pairwise repulsion so nodes and labels have generous breathing room
+      for (let i = 0; i < nodes.length; i += 1) {
+        for (let j = i + 1; j < nodes.length; j += 1) {
+          const a = nodes[i];
+          const b = nodes[j];
+          let dx = b.x - a.x;
+          let dy = b.y - a.y;
+          let dist = Math.hypot(dx, dy) || 0.01;
+          const minDist = 86;
+          if (dist < minDist * 1.9) {
+            const force = ((minDist * minDist) / (dist * dist)) * 0.42 * alpha;
+            const fx = (dx / dist) * force;
+            const fy = (dy / dist) * force;
+            a.vx -= fx;
+            a.vy -= fy;
+            b.vx += fx;
+            b.vy += fy;
+          }
+        }
+      }
+
+      // Spring attraction along strong edges
+      for (const e of edges) {
+        const a = nodeById.get(e.source);
+        const b = nodeById.get(e.target);
+        if (!a || !b) continue;
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy) || 0.01;
+        const ideal = e.is_bilingual_bridge ? 135 : 112;
+        const strength = Math.min(0.06, 0.014 + e.score * 0.0045) * alpha;
+        const delta = (dist - ideal) * strength;
+        const fx = (dx / dist) * delta;
+        const fy = (dy / dist) * delta;
+        a.vx += fx;
+        a.vy += fy;
+        b.vx -= fx;
+        b.vy -= fy;
+      }
+
+      // Gentle pull toward thematic quadrant anchor
+      for (const n of nodes) {
+        n.vx += (n.anchor.x - n.x) * 0.022 * alpha;
+        n.vy += (n.anchor.y - n.y) * 0.022 * alpha;
+        n.x += n.vx * 0.55;
+        n.y += n.vy * 0.55;
+        n.vx *= 0.72;
+        n.vy *= 0.72;
+        n.x = Math.min(W - PAD_X, Math.max(PAD_X, n.x));
+        n.y = Math.min(H - PAD_Y, Math.max(PAD_Y, n.y));
+      }
+    }
+
+    // Label-aware collision separation pass to prevent text overlap
+    const BOX_W = 114;
+    const BOX_H = 42;
+    for (let pass = 0; pass < 45; pass += 1) {
+      for (let i = 0; i < nodes.length; i += 1) {
+        for (let j = i + 1; j < nodes.length; j += 1) {
+          const a = nodes[i];
+          const b = nodes[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const overlapX = BOX_W - Math.abs(dx);
+          const overlapY = BOX_H - Math.abs(dy);
+          if (overlapX > 0 && overlapY > 0) {
+            if (overlapY < overlapX) {
+              const pushY = (overlapY / 2 + 1) * (dy >= 0 ? 1 : -1);
+              a.y -= pushY;
+              b.y += pushY;
+            } else {
+              const pushX = (overlapX / 2 + 1) * (dx >= 0 ? 1 : -1);
+              a.x -= pushX;
+              b.x += pushX;
+            }
+          }
+          const dist = Math.hypot(b.x - a.x, b.y - a.y) || 0.01;
+          if (dist < 68) {
+            const push = (68 - dist) / 2;
+            const ux = (b.x - a.x) / dist;
+            const uy = (b.y - a.y) / dist;
+            a.x -= ux * push;
+            a.y -= uy * push;
+            b.x += ux * push;
+            b.y += uy * push;
+          }
+        }
+      }
+      for (const n of nodes) {
+        n.x = Math.min(W - PAD_X, Math.max(PAD_X, n.x));
+        n.y = Math.min(H - PAD_Y, Math.max(PAD_Y, n.y));
+      }
+    }
+
+    state.graph.positions.clear();
+    for (const n of nodes) {
+      state.graph.positions.set(n.id, { x: n.x, y: n.y });
+    }
+  }
+
+  function ensureGraphInitialized() {
+    if (state.graph.initialized) return;
+    computeDeterministicLayout();
+    const papers = state.data.papers || [];
+    state.graph.showLabels = papers.length <= 42;
+    const labelBtn = document.getElementById("toggleGraphLabelsBtn");
+    if (labelBtn) {
+      labelBtn.classList.toggle("is-active", state.graph.showLabels);
+      labelBtn.setAttribute("aria-pressed", String(state.graph.showLabels));
+    }
+
+    // Default-select the highest-connectivity bilingual hub paper so the inspector is immediately alive
+    if (!state.graph.selectedId && papers.length) {
+      const bridges = state.data.relations?.bilingual_bridges || [];
+      if (bridges.length) {
+        state.graph.selectedId = bridges[0].source;
+      } else {
+        state.graph.selectedId = papers[0].id;
+      }
+    }
+    state.graph.initialized = true;
+  }
+
+  function getActiveGraphEdges() {
+    const allEdges = state.data.relations?.edges || [];
+    return allEdges.filter((e) => {
+      if (state.graph.mode === "bilingual" && !e.is_bilingual_bridge) return false;
+      if (state.graph.mode === "method" && !(e.shared_methods && e.shared_methods.length > 0)) return false;
+      if (state.graph.concept !== "all") {
+        const a = state.paperMap.get(e.source);
+        const b = state.paperMap.get(e.target);
+        const hitA = (a?.concepts || []).includes(state.graph.concept);
+        const hitB = (b?.concepts || []).includes(state.graph.concept);
+        if (!hitA || !hitB) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderGraphConceptStrip() {
+    const wrap = document.getElementById("graphConceptStrip");
+    const catalog = state.data.relations?.concept_catalog || [];
+    const pills = [
+      `<button class="graph-concept-pill ${state.graph.concept === "all" ? "is-active" : ""}" data-gconcept="all">全部概念轴</button>`
+    ];
+    for (const c of catalog) {
+      pills.push(
+        `<button class="graph-concept-pill ${state.graph.concept === c.id ? "is-active" : ""}" data-gconcept="${esc(c.id)}">${esc(c.short)}（${c.total}）</button>`
+      );
+    }
+    wrap.innerHTML = pills.join("");
+    wrap.querySelectorAll("[data-gconcept]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.graph.concept = btn.dataset.gconcept;
+        renderGraphConceptStrip();
+        renderRelationSvg();
+      });
+    });
+  }
+
+  function renderGraphSummaryPills() {
+    const wrap = document.getElementById("graphSummaryPills");
+    const rStats = state.data.relations?.stats || {};
+    wrap.innerHTML = `
+      <span class="summary-pill">节点 <strong>${state.data.papers.length}</strong></span>
+      <span class="summary-pill">关联边 <strong>${rStats.edge_count || 0}</strong></span>
+      <span class="summary-pill is-gold">中外呼应 <strong>${rStats.bilingual_bridge_count || 0}</strong></span>
+      <span class="summary-pill">概念轴 <strong>${rStats.active_concepts || 0}</strong></span>
+    `;
+  }
+
+  function renderRelationSvg() {
+    const svg = document.getElementById("relationSvg");
+    const tooltip = document.getElementById("graphTooltip");
+    const papers = state.data.papers || [];
+    const edges = getActiveGraphEdges();
+    const degree = new Map();
+    for (const e of edges) {
+      degree.set(e.source, (degree.get(e.source) || 0) + 1);
+      degree.set(e.target, (degree.get(e.target) || 0) + 1);
+    }
+
+    const focusId = state.graph.hoveredId || state.graph.selectedId;
+    const neighborSet = new Set();
+    if (focusId) {
+      neighborSet.add(focusId);
+      for (const e of edges) {
+        if (e.source === focusId) neighborSet.add(e.target);
+        if (e.target === focusId) neighborSet.add(e.source);
+      }
+    }
+
+    const conceptFilter = state.graph.concept;
+    const bgHtml = `
+      <g class="bg-coordinates">
+        <line class="quadrant-axis" x1="410" y1="22" x2="410" y2="538" />
+        <line class="quadrant-axis" x1="22" y1="280" x2="798" y2="280" />
+        <circle class="quadrant-ring" cx="410" cy="280" r="140" />
+        <circle class="quadrant-ring" cx="410" cy="280" r="245" />
+        <text class="quadrant-label" x="28" y="34">专题 A · 智能体与学科服务</text>
+        <text class="quadrant-label" x="792" y="34" text-anchor="end">专题 B · 学术评价与科研诚信</text>
+        <text class="quadrant-label" x="28" y="544">专题 C · AI素养与信息行为</text>
+        <text class="quadrant-label" x="792" y="544" text-anchor="end">专题 D · 开放科学与知识组织</text>
+      </g>
+    `;
+
+    const edgesHtml = edges
+      .map((e, idx) => {
+        const a = state.graph.positions.get(e.source);
+        const b = state.graph.positions.get(e.target);
+        if (!a || !b) return "";
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2;
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const bend = idx % 2 === 0 ? 0.12 : -0.12;
+        const cx = mx - dy * bend;
+        const cy = my + dx * bend;
+        const isHit = focusId && (e.source === focusId || e.target === focusId);
+        const isDim = focusId && !isHit;
+        const strokeW = e.is_bilingual_bridge ? (isHit ? 2.8 : 1.9) : isHit ? 2.2 : 1.3;
+        return `<path class="graph-edge type-${esc(e.relation_type)} ${isHit ? "is-highlight" : ""} ${isDim ? "is-dim" : ""}" d="M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}" stroke-width="${strokeW}" data-edge-idx="${idx}" />`;
+      })
+      .join("");
+
+    const nodesHtml = papers
+      .map((p) => {
+        const pos = state.graph.positions.get(p.id);
+        if (!pos) return "";
+        const deg = degree.get(p.id) || 0;
+        const r = Math.min(14.5, 8.5 + deg * 0.9);
+        const isSelected = state.graph.selectedId === p.id;
+        const matchesConcept = conceptFilter === "all" || (p.concepts || []).includes(conceptFilter);
+        const matchesMode =
+          state.graph.mode === "all" || deg > 0 || isSelected;
+        const isDimByFocus = focusId && !neighborSet.has(p.id);
+        const isDim = !matchesConcept || !matchesMode || isDimByFocus;
+        const trackCls = p.source_track === "cssci" ? "cssci" : "overseas";
+        const showThisLabel = state.graph.showLabels || isSelected || (focusId && neighborSet.has(p.id));
+
+        return `<g class="graph-node ${isSelected ? "is-selected" : ""} ${isDim ? "is-dim" : ""}" data-node-id="${esc(p.id)}" transform="translate(${pos.x.toFixed(1)}, ${pos.y.toFixed(1)})">
+          <circle class="node-halo" r="${(r + 5).toFixed(1)}" />
+          <circle class="node-circle ${trackCls}" r="${r.toFixed(1)}" />
+          ${showThisLabel ? `<text class="node-label" y="${(r + 14).toFixed(1)}" text-anchor="middle">${esc(shortNodeTitle(p))}</text>` : ""}
+        </g>`;
+      })
+      .join("");
+
+    svg.innerHTML = `${bgHtml}<g class="edges-layer">${edgesHtml}</g><g class="nodes-layer">${nodesHtml}</g>`;
+
+    // Bind pointer interactions (hover, click, drag)
+    svg.querySelectorAll(".graph-node").forEach((g) => {
+      const nid = g.dataset.nodeId;
+      const paper = state.paperMap.get(nid);
+      if (!paper) return;
+
+      g.addEventListener("mouseenter", (ev) => {
+        if (state.graph.draggingId) return;
+        state.graph.hoveredId = nid;
+        updateGraphHighlightOnly();
+        if (tooltip) {
+          const wrapRect = document.getElementById("graphCanvasWrap").getBoundingClientRect();
+          const conceptNames = (paper.concepts || [])
+            .slice(0, 3)
+            .map((cid) => state.conceptMap.get(cid)?.short || "")
+            .filter(Boolean)
+            .join(" · ");
+          tooltip.hidden = false;
+          tooltip.innerHTML = `
+            <strong>${esc(paper.zh_title || paper.title)}</strong>
+            <div>${paper.source_track === "cssci" ? "中文 CSSCI" : "海外 Q1"} · ${esc(paper.journal)}</div>
+            ${conceptNames ? `<div style="opacity:0.82;margin-top:3px;">${esc(conceptNames)}</div>` : ""}
+          `;
+          const left = Math.min(wrapRect.width - 280, Math.max(12, ev.clientX - wrapRect.left + 14));
+          const top = Math.min(wrapRect.height - 96, Math.max(12, ev.clientY - wrapRect.top - 12));
+          tooltip.style.left = `${left}px`;
+          tooltip.style.top = `${top}px`;
+        }
+      });
+
+      g.addEventListener("mouseleave", () => {
+        if (state.graph.draggingId) return;
+        state.graph.hoveredId = null;
+        if (tooltip) tooltip.hidden = true;
+        updateGraphHighlightOnly();
+      });
+
+      g.addEventListener("pointerdown", (ev) => {
+        ev.preventDefault();
+        const startX = ev.clientX;
+        const startY = ev.clientY;
+        let moved = false;
+        state.graph.draggingId = nid;
+
+        const onMove = (moveEv) => {
+          const dx = moveEv.clientX - startX;
+          const dy = moveEv.clientY - startY;
+          if (Math.hypot(dx, dy) > 4) moved = true;
+          if (!moved) return;
+          const rect = svg.getBoundingClientRect();
+          const sx = ((moveEv.clientX - rect.left) / rect.width) * 820;
+          const sy = ((moveEv.clientY - rect.top) / rect.height) * 560;
+          const nx = Math.min(780, Math.max(40, sx));
+          const ny = Math.min(525, Math.max(35, sy));
+          state.graph.positions.set(nid, { x: nx, y: ny });
+          if (tooltip) tooltip.hidden = true;
+          g.setAttribute("transform", `translate(${nx.toFixed(1)}, ${ny.toFixed(1)})`);
+          edges.forEach((e, idx) => {
+            if (e.source !== nid && e.target !== nid) return;
+            const pathEl = svg.querySelector(`[data-edge-idx="${idx}"]`);
+            if (!pathEl) return;
+            const a = state.graph.positions.get(e.source);
+            const b = state.graph.positions.get(e.target);
+            if (!a || !b) return;
+            const mx = (a.x + b.x) / 2;
+            const my = (a.y + b.y) / 2;
+            const ex = b.x - a.x;
+            const ey = b.y - a.y;
+            const bend = idx % 2 === 0 ? 0.12 : -0.12;
+            const cx = mx - ey * bend;
+            const cy = my + ex * bend;
+            pathEl.setAttribute("d", `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`);
+          });
+        };
+
+        const onUp = () => {
+          state.graph.draggingId = null;
+          window.removeEventListener("pointermove", onMove);
+          window.removeEventListener("pointerup", onUp);
+          if (!moved) {
+            state.graph.selectedId = nid;
+            renderRelationSvg();
+            renderGraphInspector();
+          }
+        };
+
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", onUp);
+      });
+    });
+  }
+
+  function updateGraphHighlightOnly() {
+    const svg = document.getElementById("relationSvg");
+    if (!svg) return;
+    const edges = getActiveGraphEdges();
+    const focusId = state.graph.hoveredId || state.graph.selectedId;
+    const neighborSet = new Set();
+    if (focusId) {
+      neighborSet.add(focusId);
+      for (const e of edges) {
+        if (e.source === focusId) neighborSet.add(e.target);
+        if (e.target === focusId) neighborSet.add(e.source);
+      }
+    }
+    const degree = new Map();
+    for (const e of edges) {
+      degree.set(e.source, (degree.get(e.source) || 0) + 1);
+      degree.set(e.target, (degree.get(e.target) || 0) + 1);
+    }
+
+    svg.querySelectorAll(".graph-edge").forEach((el) => {
+      const e = edges[Number(el.dataset.edgeIdx)];
+      if (!e) return;
+      const isHit = Boolean(focusId && (e.source === focusId || e.target === focusId));
+      const isDim = Boolean(focusId && !isHit);
+      el.classList.toggle("is-highlight", isHit);
+      el.classList.toggle("is-dim", isDim);
+    });
+
+    svg.querySelectorAll(".graph-node").forEach((el) => {
+      const nid = el.dataset.nodeId;
+      const p = state.paperMap.get(nid);
+      const matchesConcept = state.graph.concept === "all" || (p?.concepts || []).includes(state.graph.concept);
+      const matchesMode = state.graph.mode === "all" || (degree.get(nid) || 0) > 0 || nid === state.graph.selectedId;
+      const isDim = !matchesConcept || !matchesMode || Boolean(focusId && !neighborSet.has(nid));
+      el.classList.toggle("is-dim", isDim);
+    });
+  }
+
+  function renderGraphInspector() {
+    const panel = document.getElementById("graphInspector");
+    const paper = state.paperMap.get(state.graph.selectedId);
+    if (!paper) {
+      panel.innerHTML = `<div class="empty-state">点击左侧图谱中的任意论文节点，即可查看其概念坐标、研究方法与中外关联文献。</div>`;
+      return;
+    }
+
+    const isCssci = paper.source_track === "cssci";
+    const conceptBtns = (paper.concepts || [])
+      .map((cid) => {
+        const c = state.conceptMap.get(cid);
+        return c ? `<button class="concept-chip" data-focus-gconcept="${esc(cid)}">${esc(c.label)}</button>` : "";
+      })
+      .join("");
+
+    const methodBtns = (paper.methods || [])
+      .map((mid) => {
+        const m = state.methodMap.get(mid);
+        return m ? `<span class="method-chip">${esc(m.label)}</span>` : "";
+      })
+      .join("");
+
+    const relCards = (paper.related || [])
+      .filter((r) => state.paperMap.has(r.id))
+      .map((r) => {
+        const peer = state.paperMap.get(r.id);
+        const peerCssci = peer.source_track === "cssci";
+        return `
+        <div class="inspector-rel-card ${r.is_bilingual_bridge ? "is-bridge" : ""}">
+          <div class="related-item-top">
+            <span class="rel-track-dot ${peerCssci ? "cssci" : "overseas"}"></span>
+            <span class="rel-tag ${relationTagClass(r.relation_type)}">${relationLabel(r.relation_type)}</span>
+            <span style="color:var(--text-muted);">${esc(peer.journal)}</span>
+          </div>
+          <div class="inspector-rel-title">${esc(peer.zh_title || peer.title)}</div>
+          <div class="inspector-rel-reason">${esc(r.reason)}</div>
+          <div class="inspector-rel-actions">
+            <button class="mini-btn" data-inspect-node="${esc(peer.id)}">聚焦该节点</button>
+            <button class="mini-btn" data-jump-card="${esc(peer.id)}">读完整卡片 ↗</button>
+          </div>
+        </div>`;
+      })
+      .join("");
+
+    const primaryUrl = isCssci ? paper.cnki_url : paper.doi;
+
+    panel.innerHTML = `
+      <div class="badge-row">
+        <span class="badge ${isCssci ? "badge-cssci" : "badge-overseas"}">${isCssci ? "中文 CSSCI" : "海外 Q1"}</span>
+        <span class="badge badge-topic">${esc(shortTopic(paper.topic_bucket))}</span>
+      </div>
+      <h3 class="inspector-title">${esc(paper.zh_title || paper.title)}</h3>
+      <div class="inspector-meta">${esc(paper.journal)} · 发表 ${esc(paper.publication_date || "-")}</div>
+      ${paper.one_sentence_tldr ? `<div class="inspector-tldr">${esc(paper.one_sentence_tldr)}</div>` : ""}
+
+      <div class="inspector-section-label">概念坐标（点击在图谱中聚焦）</div>
+      <div class="concept-row">${conceptBtns || '<span style="color:var(--text-muted);font-size:12px;">暂无概念标签</span>'}</div>
+
+      ${methodBtns ? `<div class="inspector-section-label">研究方法</div><div class="concept-row">${methodBtns}</div>` : ""}
+
+      <div class="inspector-section-label">最相关文献（${(paper.related || []).length} 篇）</div>
+      <div class="inspector-rel-list">${relCards || '<div style="color:var(--text-muted);font-size:13px;">暂未检测到强关联邻接文献。</div>'}</div>
+
+      <div class="inspector-footer">
+        <button class="action-link" data-jump-card="${esc(paper.id)}">在专栏中阅读全文摘要 →</button>
+        ${primaryUrl ? `<a class="action-link" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">${isCssci ? "知网题录 ↗" : "DOI 原文 ↗"}</a>` : ""}
+      </div>
+    `;
+
+    panel.querySelectorAll("[data-inspect-node]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.graph.selectedId = btn.dataset.inspectNode;
+        renderRelationSvg();
+        renderGraphInspector();
+      });
+    });
+
+    panel.querySelectorAll("[data-jump-card]").forEach((btn) => {
+      btn.addEventListener("click", () => jumpToPaperCard(btn.dataset.jumpCard));
+    });
+
+    panel.querySelectorAll("[data-focus-gconcept]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cid = btn.dataset.focusGconcept;
+        state.graph.concept = state.graph.concept === cid ? "all" : cid;
+        renderGraphConceptStrip();
+        renderRelationSvg();
+      });
+    });
+  }
+
+  function renderConceptRadarAndBridges() {
+    const radarGrid = document.getElementById("conceptRadarGrid");
+    const catalog = state.data.relations?.concept_catalog || [];
+
+    radarGrid.innerHTML = catalog
+      .map((c) => {
+        const cnPct = c.total ? Math.round((c.cssci / c.total) * 100) : 0;
+        const enPct = 100 - cnPct;
+        let signalText = "中外共振";
+        let signalCls = "signal-balanced";
+        if (c.cssci === 0 && c.overseas >= 2) {
+          signalText = "海外密集 · 中文空白";
+          signalCls = "signal-overseas-gap";
+        } else if (c.overseas === 0 && c.cssci >= 2) {
+          signalText = "中文密集 · 国际机会";
+          signalCls = "signal-cssci-lead";
+        }
+        return `
+        <button class="radar-row" data-radar-concept="${esc(c.id)}">
+          <div class="radar-top">
+            <span class="radar-name">${esc(c.label)}</span>
+            <span class="radar-signal ${signalCls}">${signalText}</span>
+          </div>
+          <div class="radar-bar">
+            <span class="bar-cssci" style="width:${cnPct}%"></span>
+            <span class="bar-overseas" style="width:${enPct}%"></span>
+          </div>
+          <div class="radar-counts">
+            <span>中文 CSSCI ${c.cssci} 篇</span>
+            <span>共 ${c.total} 篇 · 海外 Q1 ${c.overseas} 篇</span>
+          </div>
+        </button>`;
+      })
+      .join("");
+
+    radarGrid.querySelectorAll("[data-radar-concept]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.graph.concept = btn.dataset.radarConcept;
+        state.graph.mode = "all";
+        updateGraphModeButtons();
+        renderGraphConceptStrip();
+        renderRelationSvg();
+        document.getElementById("graphCanvasWrap").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+
+    const bridgesGrid = document.getElementById("bilingualBridgesGrid");
+    const bridges = (state.data.relations?.bilingual_bridges || []).slice(0, 8);
+    bridgesGrid.innerHTML = bridges
+      .map((e) => {
+        const p1 = state.paperMap.get(e.source);
+        const p2 = state.paperMap.get(e.target);
+        if (!p1 || !p2) return "";
+        const cn = p1.source_track === "cssci" ? p1 : p2;
+        const en = p1.source_track === "cssci" ? p2 : p1;
+        return `
+        <article class="bridge-card">
+          <div class="bridge-reason-bar">
+            <span>✦ ${esc(e.reason)}</span>
+            <span style="font-family:var(--font-mono);opacity:0.8;">关联度 ${e.score}</span>
+          </div>
+          <div class="bridge-pair">
+            <button class="bridge-side" data-jump-bridge="${esc(cn.id)}">
+              <span class="badge badge-cssci" style="align-self:flex-start;">中文 CSSCI</span>
+              <span class="bridge-side-title">${esc(cn.zh_title || cn.title)}</span>
+              <span class="bridge-side-meta">${esc(cn.journal)} · ${esc(cn.publication_date)}</span>
+            </button>
+            <div class="bridge-connector" aria-hidden="true">⇄</div>
+            <button class="bridge-side" data-jump-bridge="${esc(en.id)}">
+              <span class="badge badge-overseas" style="align-self:flex-start;">海外 Q1</span>
+              <span class="bridge-side-title">${esc(en.zh_title || en.title)}</span>
+              <span class="bridge-side-meta">${esc(en.journal)} · ${esc(en.publication_date)}</span>
+            </button>
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    bridgesGrid.querySelectorAll("[data-jump-bridge]").forEach((btn) => {
+      btn.addEventListener("click", () => jumpToPaperCard(btn.dataset.jumpBridge));
+    });
+  }
+
+  function updateGraphModeButtons() {
+    document.querySelectorAll("#graphModeSegment .seg-btn").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.mode === state.graph.mode);
+    });
+  }
+
+  function renderGraphView() {
+    renderGraphSummaryPills();
+    renderGraphConceptStrip();
+    updateGraphModeButtons();
+    renderRelationSvg();
+    renderGraphInspector();
+    renderConceptRadarAndBridges();
+  }
+
+  /* ==================== View 3: Topics & Methods ==================== */
   function renderTopicsView() {
     const grid = document.getElementById("topicGrid");
+    const methodGrid = document.getElementById("methodGrid");
     const tbody = document.getElementById("indexTableBody");
     const order = state.data.topic_order || [];
     const papers = state.data.papers || [];
@@ -423,6 +1293,8 @@
         state.topic = card.dataset.openTopic;
         state.issueDate = "all";
         state.track = "all";
+        state.concept = "all";
+        state.method = "all";
         state.starredOnly = false;
         updateTrackButtons();
         updateStarUI();
@@ -434,6 +1306,20 @@
       });
     });
 
+    const methods = state.data.relations?.method_catalog || [];
+    methodGrid.innerHTML = methods
+      .map(
+        (m) => `<button class="method-card-btn" data-open-method="${esc(m.id)}">
+          <span>${esc(m.label)}</span>
+          <span class="method-card-count">${m.total} 篇（中${m.cssci}/外${m.overseas}）</span>
+        </button>`
+      )
+      .join("");
+
+    methodGrid.querySelectorAll("[data-open-method]").forEach((btn) => {
+      btn.addEventListener("click", () => filterColumnByMethod(btn.dataset.openMethod));
+    });
+
     const sorted = [...papers].sort((a, b) =>
       String(b.publication_date || "").localeCompare(String(a.publication_date || ""))
     );
@@ -442,6 +1328,13 @@
       .map((p) => {
         const isCssci = p.source_track === "cssci";
         const url = isCssci ? p.cnki_url : p.doi;
+        const cTags = (p.concepts || [])
+          .slice(0, 3)
+          .map((cid) => {
+            const c = state.conceptMap.get(cid);
+            return c ? `<span class="table-concept-tag">${esc(c.short)}</span>` : "";
+          })
+          .join("");
         return `
         <tr>
           <td style="white-space:nowrap;font-family:var(--font-mono);font-size:12.5px;">${esc(p.publication_date || "-")}</td>
@@ -451,6 +1344,7 @@
           <td>
             <button class="table-title-btn" data-jump-paper="${esc(p.id)}">${esc(p.zh_title || p.title)}</button>
             ${p.one_sentence_tldr ? `<div class="table-tldr">${esc(p.one_sentence_tldr)}</div>` : ""}
+            ${cTags ? `<div class="table-concepts">${cTags}</div>` : ""}
           </td>
           <td style="white-space:nowrap;">
             ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${isCssci ? "知网" : "DOI"} ↗</a>` : "-"}
@@ -460,29 +1354,11 @@
       .join("");
 
     tbody.querySelectorAll("[data-jump-paper]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.dataset.jumpPaper;
-        state.issueDate = "all";
-        state.track = "all";
-        state.topic = "all";
-        state.query = "";
-        state.starredOnly = false;
-        document.getElementById("searchInput").value = "";
-        document.getElementById("clearSearchBtn").hidden = true;
-        updateTrackButtons();
-        updateStarUI();
-        renderIssueStrip();
-        renderTopicPills();
-        renderPapers();
-        setView("column");
-        requestAnimationFrame(() => {
-          const card = document.getElementById(`paper-${id}`);
-          if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
-        });
-      });
+      btn.addEventListener("click", () => jumpToPaperCard(btn.dataset.jumpPaper));
     });
   }
 
+  /* ==================== View 4 & 5: Reserved & About ==================== */
   function renderReservedView() {
     const sections = state.data.profile.sections || {};
     const keys = ["publications", "projects", "teaching"];
@@ -515,20 +1391,25 @@
   }
 
   function renderAboutView() {
-    const { profile, stats } = state.data;
+    const { profile, stats, relations } = state.data;
     document.getElementById("aboutBio").textContent = profile.bio || "";
     document.getElementById("aboutInterests").innerHTML = (profile.research_interests || [])
       .map((x) => `<li>${esc(x)}</li>`)
       .join("");
-    document.getElementById("aboutMethodology").innerHTML = (profile.methodology_notes || [])
-      .map((x) => `<li>${esc(x)}</li>`)
-      .join("");
+
+    const notes = [
+      ...(profile.methodology_notes || []),
+      "文献关联图谱基于双语受控概念词表与研究方法轴做 IDF 加权计算，专门标注中文 CSSCI 与海外 Q1 的跨语种「中外呼应」连线，每条关联均可回溯具体共享概念与方法。"
+    ];
+    document.getElementById("aboutMethodology").innerHTML = notes.map((x) => `<li>${esc(x)}</li>`).join("");
 
     document.getElementById("aboutStats").innerHTML = `
       <div class="kv-row"><dt>累计收录文献</dt><dd>${stats.total_papers} 篇</dd></div>
       <div class="kv-row"><dt>中文 CSSCI 核心</dt><dd>${stats.cssci_count} 篇</dd></div>
       <div class="kv-row"><dt>海外 Q1 顶刊</dt><dd>${stats.overseas_count} 篇</dd></div>
       <div class="kv-row"><dt>涉及刊物数量</dt><dd>${stats.journal_count} 种</dd></div>
+      <div class="kv-row"><dt>自动识别关联边</dt><dd>${relations?.stats?.edge_count || 0} 条</dd></div>
+      <div class="kv-row"><dt>中外呼应配对</dt><dd>${relations?.stats?.bilingual_bridge_count || 0} 组</dd></div>
       <div class="kv-row"><dt>最近更新日期</dt><dd>${esc(stats.latest_digest_date || "-")}</dd></div>
     `;
 
@@ -563,10 +1444,7 @@
   function exportStarredMarkdown() {
     const starredPapers = (state.data.papers || []).filter((p) => state.starred.has(p.id));
     if (!starredPapers.length) return;
-    const lines = [
-      `# 精读待办文献清单（导出于 ${new Date().toISOString().slice(0, 10)}）`,
-      ""
-    ];
+    const lines = [`# 精读待办文献清单（导出于 ${new Date().toISOString().slice(0, 10)}）`, ""];
     starredPapers.forEach((p, idx) => {
       lines.push(`## ${idx + 1}. ${p.zh_title || p.title}`);
       if (p.source_track === "overseas" && p.title) lines.push(`- 英文原题：${p.title}`);
@@ -599,6 +1477,16 @@
     document.getElementById("brandLink").addEventListener("click", (e) => {
       e.preventDefault();
       setView("column");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("heroOpenGraphBtn").addEventListener("click", () => {
+      setView("graph");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("heroOpenTopicsBtn").addEventListener("click", () => {
+      setView("topics");
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
@@ -652,6 +1540,32 @@
     });
 
     document.getElementById("exportStarsBtn").addEventListener("click", exportStarredMarkdown);
+
+    // Graph controls
+    document.querySelectorAll("#graphModeSegment .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.graph.mode = btn.dataset.mode;
+        updateGraphModeButtons();
+        renderRelationSvg();
+      });
+    });
+
+    const labelBtn = document.getElementById("toggleGraphLabelsBtn");
+    labelBtn.addEventListener("click", () => {
+      state.graph.showLabels = !state.graph.showLabels;
+      labelBtn.classList.toggle("is-active", state.graph.showLabels);
+      labelBtn.setAttribute("aria-pressed", String(state.graph.showLabels));
+      renderRelationSvg();
+    });
+
+    document.getElementById("resetGraphBtn").addEventListener("click", () => {
+      state.graph.mode = "all";
+      state.graph.concept = "all";
+      state.graph.hoveredId = null;
+      computeDeterministicLayout();
+      renderGraphView();
+      showToast("已重置图谱坐标与筛选");
+    });
   }
 
   async function boot() {
@@ -664,6 +1578,10 @@
       const resp = await fetch("./data/archive.json");
       state.data = await resp.json();
     }
+
+    state.paperMap = new Map((state.data.papers || []).map((p) => [p.id, p]));
+    state.conceptMap = new Map((state.data.relations?.concept_catalog || []).map((c) => [c.id, c]));
+    state.methodMap = new Map((state.data.relations?.method_catalog || []).map((m) => [m.id, m]));
 
     renderProfileAndStats();
     renderIssueStrip();

@@ -124,13 +124,22 @@
               <button class="seg-btn" data-track="overseas">海外 Q1</button>
             </div>
 
-            <button class="toggle-chip" id="starredOnlyBtn" aria-pressed="false">★ 精读夹</button>
             <button class="toggle-chip" id="expandAllBtn" aria-pressed="false">展开全部摘要</button>
-            <button class="toggle-chip" id="exportStarsBtn" hidden>导出精读清单 (.md)</button>
           </div>
         </div>
 
         <div class="topic-pills" id="topicPills"></div>
+
+        <div class="feedback-filter-bar">
+          <div class="feedback-filter-left">
+            <span class="fb-bar-label" title="所有标注仅保存在您当前浏览器的 localStorage 中，公开访客不可见">本机反馈</span>
+            <div class="fb-filter-pills" id="feedbackFilterStrip"></div>
+          </div>
+          <div class="feedback-filter-right">
+            <button class="toggle-chip compact-chip" id="hideOffBtn" aria-pressed="false" hidden>隐藏偏题</button>
+            <button class="toggle-chip compact-chip is-export" id="exportFeedbackBtn" hidden>导出反馈复盘包 (.md)</button>
+          </div>
+        </div>
 
         <div class="active-filter-bar" id="activeFilterBar" hidden></div>
       </div>

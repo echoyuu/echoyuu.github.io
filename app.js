@@ -2,6 +2,7 @@
   "use strict";
 
   const STAR_KEY = "lis_frontier_starred_ids_v1";
+  const FEEDBACK_KEY = "lis_frontier_feedback_v1";
   const THEME_KEY = "lis_frontier_theme_v1";
 
   const state = {
@@ -16,9 +17,12 @@
     concept: "all",
     method: "all",
     query: "",
-    starredOnly: false,
+    feedbackFilter: "all",
+    hideOffTopic: false,
     expandAll: false,
-    starred: new Set(),
+    feedback: new Map(),
+    expandedOffIds: new Set(),
+    editingNoteId: null,
     graph: {
       mode: "all",
       concept: "all",
@@ -30,21 +34,140 @@
     }
   };
 
-  function loadStars() {
+  function loadFeedback() {
+    state.feedback = new Map();
     try {
-      const raw = JSON.parse(localStorage.getItem(STAR_KEY) || "[]");
-      if (Array.isArray(raw)) state.starred = new Set(raw);
+      const raw = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || "{}");
+      if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+        for (const [id, entry] of Object.entries(raw)) {
+          if (entry && ["star", "fit", "off"].includes(entry.status)) {
+            state.feedback.set(id, {
+              status: entry.status,
+              note: String(entry.note || "").trim(),
+              updated_at: String(entry.updated_at || "")
+            });
+          }
+        }
+      }
     } catch {
-      state.starred = new Set();
+      // ignore malformed feedback store
+    }
+
+    // Migrate legacy starred IDs into "star" if not already present
+    try {
+      const legacy = JSON.parse(localStorage.getItem(STAR_KEY) || "[]");
+      if (Array.isArray(legacy)) {
+        let migrated = false;
+        for (const id of legacy) {
+          if (id && !state.feedback.has(id)) {
+            state.feedback.set(id, {
+              status: "star",
+              note: "",
+              updated_at: new Date().toISOString()
+            });
+            migrated = true;
+          }
+        }
+        if (migrated) saveFeedback();
+      }
+    } catch {
+      // ignore
     }
   }
 
-  function saveStars() {
+  function saveFeedback() {
     try {
-      localStorage.setItem(STAR_KEY, JSON.stringify([...state.starred]));
+      const obj = {};
+      const starIds = [];
+      for (const [id, entry] of state.feedback.entries()) {
+        obj[id] = entry;
+        if (entry.status === "star") starIds.push(id);
+      }
+      localStorage.setItem(FEEDBACK_KEY, JSON.stringify(obj));
+      localStorage.setItem(STAR_KEY, JSON.stringify(starIds));
     } catch {
       // ignore storage errors
     }
+  }
+
+  function getFeedbackCounts() {
+    let star = 0;
+    let fit = 0;
+    let off = 0;
+    const validIds = state.paperMap;
+    for (const [id, entry] of state.feedback.entries()) {
+      if (validIds.size && !validIds.has(id)) continue;
+      if (entry.status === "star") star += 1;
+      else if (entry.status === "fit") fit += 1;
+      else if (entry.status === "off") off += 1;
+    }
+    const total = star + fit + off;
+    const unrated = Math.max(0, (state.data?.papers?.length || 0) - total);
+    return { star, fit, off, total, unrated };
+  }
+
+  function setPaperFeedback(paperId, nextStatus) {
+    const cur = state.feedback.get(paperId);
+    if (cur && cur.status === nextStatus) {
+      state.feedback.delete(paperId);
+      state.expandedOffIds.delete(paperId);
+      if (state.editingNoteId === paperId) state.editingNoteId = null;
+      showToast("已取消本机标注");
+    } else {
+      const existingNote = cur?.note || "";
+      state.feedback.set(paperId, {
+        status: nextStatus,
+        note: existingNote,
+        updated_at: new Date().toISOString()
+      });
+      if (nextStatus === "off") {
+        state.expandedOffIds.delete(paperId);
+        showToast("已标为「✕ 偏题」，卡片已自动收起");
+      } else if (nextStatus === "star") {
+        state.expandedOffIds.delete(paperId);
+        showToast("已标为「★ 精读」，加入本机精读夹");
+      } else {
+        state.expandedOffIds.delete(paperId);
+        showToast("已标为「✓ 切题」");
+      }
+    }
+    saveFeedback();
+    updateFeedbackUI();
+    renderPapers();
+    if (state.view === "graph") {
+      renderGraphInspector();
+    }
+  }
+
+  function setPaperNote(paperId, noteText) {
+    const clean = String(noteText || "").trim();
+    const cur = state.feedback.get(paperId);
+    if (!cur) return;
+    state.feedback.set(paperId, {
+      ...cur,
+      note: clean,
+      updated_at: new Date().toISOString()
+    });
+    state.editingNoteId = null;
+    saveFeedback();
+    renderPapers();
+    showToast(clean ? "已保存本机备注" : "已清空备注");
+  }
+
+  function renderFeedbackGroupHtml(paperId, includeNoteBtn = true) {
+    const fb = state.feedback.get(paperId);
+    const status = fb?.status || "";
+    const hasNote = Boolean(fb?.note);
+    return `<div class="feedback-group" role="group" aria-label="本机研究方向反馈">
+      <button class="fb-btn ${status === "star" ? "is-active" : ""}" data-fb-id="${esc(paperId)}" data-fb-status="star" title="非常契合且值得精读（加入精读夹）">★ 精读</button>
+      <button class="fb-btn ${status === "fit" ? "is-active" : ""}" data-fb-id="${esc(paperId)}" data-fb-status="fit" title="方向对口，留档关注">✓ 切题</button>
+      <button class="fb-btn ${status === "off" ? "is-active" : ""}" data-fb-id="${esc(paperId)}" data-fb-status="off" title="偏离研究方向（用于满月调优检索策略）">✕ 偏题</button>
+      ${
+        includeNoteBtn && status
+          ? `<button class="fb-btn fb-note-trigger ${hasNote ? "has-note" : ""}" data-note-toggle="${esc(paperId)}" title="${hasNote ? "编辑本机备注" : "补充一句原因或想法（可选）"}">✎</button>`
+          : ""
+      }
+    </div>`;
   }
 
   function applyTheme(theme) {
@@ -123,19 +246,54 @@
     return `${authors}${authors ? ". " : ""}${title}. ${p.journal}${year ? `, ${year}` : ""}${ref ? `. ${ref}` : ""}`;
   }
 
-  function updateStarUI() {
+  function updateFeedbackUI() {
+    const counts = getFeedbackCounts();
     const countEl = document.getElementById("starCount");
     const readingBtn = document.getElementById("readingListBtn");
-    const starBtn = document.getElementById("starredOnlyBtn");
-    const exportBtn = document.getElementById("exportStarsBtn");
+    const hideOffBtn = document.getElementById("hideOffBtn");
+    const exportBtn = document.getElementById("exportFeedbackBtn");
+    const strip = document.getElementById("feedbackFilterStrip");
 
-    if (countEl) countEl.textContent = String(state.starred.size);
-    if (readingBtn) readingBtn.classList.toggle("is-active", state.starredOnly);
-    if (starBtn) {
-      starBtn.classList.toggle("is-active", state.starredOnly);
-      starBtn.setAttribute("aria-pressed", String(state.starredOnly));
+    if (countEl) countEl.textContent = String(counts.star);
+    if (readingBtn) readingBtn.classList.toggle("is-active", state.feedbackFilter === "star");
+
+    if (hideOffBtn) {
+      hideOffBtn.hidden = counts.off === 0 || state.feedbackFilter === "off";
+      hideOffBtn.classList.toggle("is-active", state.hideOffTopic);
+      hideOffBtn.setAttribute("aria-pressed", String(state.hideOffTopic));
+      hideOffBtn.textContent = state.hideOffTopic ? `已隐藏偏题 (${counts.off})` : `隐藏偏题 (${counts.off})`;
     }
-    if (exportBtn) exportBtn.hidden = state.starred.size === 0;
+
+    if (exportBtn) {
+      exportBtn.hidden = counts.total === 0;
+      exportBtn.textContent = `导出反馈复盘包 (${counts.total})`;
+    }
+
+    if (strip) {
+      const pills = [
+        { key: "all", label: "全部" },
+        { key: "star", label: `★ 精读 (${counts.star})` },
+        { key: "fit", label: `✓ 切题 (${counts.fit})` },
+        { key: "off", label: `✕ 偏题 (${counts.off})` },
+        { key: "unrated", label: `未标注 (${counts.unrated})` }
+      ];
+      strip.innerHTML = pills
+        .map(
+          (item) =>
+            `<button class="fb-filter-pill ${state.feedbackFilter === item.key ? "is-active" : ""}" data-fb-filter="${item.key}">${item.label}</button>`
+        )
+        .join("");
+      strip.querySelectorAll("[data-fb-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.feedbackFilter = btn.dataset.fbFilter;
+          if (state.feedbackFilter === "off") {
+            state.hideOffTopic = false;
+          }
+          updateFeedbackUI();
+          renderPapers();
+        });
+      });
+    }
   }
 
   function setView(viewName) {
@@ -162,13 +320,15 @@
     state.concept = "all";
     state.method = "all";
     state.query = "";
-    state.starredOnly = false;
+    state.feedbackFilter = "all";
+    state.hideOffTopic = false;
+    state.expandedOffIds.add(paperId);
     const searchInput = document.getElementById("searchInput");
     if (searchInput) searchInput.value = "";
     const clearBtn = document.getElementById("clearSearchBtn");
     if (clearBtn) clearBtn.hidden = true;
     updateTrackButtons();
-    updateStarUI();
+    updateFeedbackUI();
     renderIssueStrip();
     renderTopicPills();
     renderPapers();
@@ -378,10 +538,18 @@
       if (state.topic !== "all" && p.topic_bucket !== state.topic) return false;
       if (state.concept !== "all" && !(p.concepts || []).includes(state.concept)) return false;
       if (state.method !== "all" && !(p.methods || []).includes(state.method)) return false;
-      if (state.starredOnly && !state.starred.has(p.id)) return false;
+
+      const fbStatus = state.feedback.get(p.id)?.status || "";
+      if (state.feedbackFilter === "star" && fbStatus !== "star") return false;
+      if (state.feedbackFilter === "fit" && fbStatus !== "fit") return false;
+      if (state.feedbackFilter === "off" && fbStatus !== "off") return false;
+      if (state.feedbackFilter === "unrated" && fbStatus !== "") return false;
+      if (state.hideOffTopic && state.feedbackFilter !== "off" && fbStatus === "off") return false;
+
       if (q) {
         const conceptNames = (p.concepts || []).map((id) => state.conceptMap.get(id)?.label || "").join(" ");
         const methodNames = (p.methods || []).map((id) => state.methodMap.get(id)?.label || "").join(" ");
+        const noteText = state.feedback.get(p.id)?.note || "";
         const hay = [
           p.zh_title,
           p.title,
@@ -391,6 +559,7 @@
           (p.keywords || []).join(" "),
           conceptNames,
           methodNames,
+          noteText,
           p.one_sentence_tldr,
           p.takeaway,
           p.zh_abstract,
@@ -424,7 +593,7 @@
       state.topic === "all" &&
       state.concept === "all" &&
       state.method === "all" &&
-      !state.starredOnly;
+      state.feedbackFilter === "all";
 
     if (cleanIssueView) {
       bannerEl.hidden = false;
@@ -454,7 +623,12 @@
     listEl.innerHTML = items
       .map((p) => {
         const isCssci = p.source_track === "cssci";
-        const isStarred = state.starred.has(p.id);
+        const fb = state.feedback.get(p.id);
+        const fbStatus = fb?.status || "";
+        const fbNote = fb?.note || "";
+        const isEditingNote = state.editingNoteId === p.id;
+        const isCollapsedOff = fbStatus === "off" && !state.expandedOffIds.has(p.id) && !isEditingNote;
+
         const primaryTitle = isCssci ? p.zh_title : p.zh_title || p.title;
         const secondaryTitle = !isCssci && p.title && p.title !== primaryTitle ? p.title : "";
         const authorsStr = (p.authors || []).join("、");
@@ -465,6 +639,44 @@
           ? p.cnki_url || (p.doi ? `https://doi.org/${p.doi.replace(/^https?:\/\/doi\.org\//i, "")}` : "")
           : p.doi;
         const linkText = isCssci ? "知网题录 ↗" : "DOI 原文 ↗";
+
+        const noteBarHtml = isEditingNote
+          ? `<div class="fb-note-bar">
+              <div class="fb-note-editor">
+                <input class="fb-note-input" type="text" data-note-input="${esc(p.id)}" value="${esc(fbNote)}" placeholder="可选：记一句原因或想法（如：偏公共文化运营 / 可放综述引言）" />
+                <button class="mini-btn" data-note-save="${esc(p.id)}">保存</button>
+                <button class="mini-btn" data-note-cancel="${esc(p.id)}">取消</button>
+              </div>
+            </div>`
+          : fbNote
+            ? `<div class="fb-note-bar">
+                <span class="fb-note-text">✎ <strong>本机备注：</strong>${esc(fbNote)}</span>
+                <button class="mini-btn" data-note-toggle="${esc(p.id)}">编辑</button>
+              </div>`
+            : "";
+
+        if (isCollapsedOff) {
+          return `
+          <article class="paper-card is-off-topic" id="paper-${esc(p.id)}">
+            <div class="card-top">
+              <div class="badge-row">
+                <span class="badge ${isCssci ? "badge-cssci" : "badge-overseas"}">${isCssci ? "中文 CSSCI" : "海外 Q1"}</span>
+                <span class="badge badge-topic">${esc(p.topic_bucket)}</span>
+                <span class="badge-date">发表 ${esc(p.publication_date || "-")} · 归档 ${esc(p.digest_date || "-")}</span>
+              </div>
+              ${renderFeedbackGroupHtml(p.id, true)}
+            </div>
+            <h3 class="paper-title">${esc(primaryTitle)}</h3>
+            <div class="paper-meta">
+              <span class="paper-journal">${esc(p.journal)}<span style="font-weight:400;color:var(--text-muted)">（${esc(p.journal_tier)}）</span></span>
+              ${authorsStr ? `<span>${esc(authorsStr)}</span>` : ""}
+            </div>
+            <div class="off-collapsed-bar">
+              <span>已标为偏离研究方向（已记入本机调优样本）${fbNote ? ` · <span class="off-collapsed-note">“${esc(fbNote)}”</span>` : ""}</span>
+              <button class="mini-btn" data-toggle-off-expand="${esc(p.id)}">展开详情</button>
+            </div>
+          </article>`;
+        }
 
         const conceptChipsHtml = (p.concepts || [])
           .map((cid) => {
@@ -528,10 +740,9 @@
               <span class="badge ${isCssci ? "badge-cssci" : "badge-overseas"}">${isCssci ? "中文 CSSCI" : "海外 Q1"}</span>
               <span class="badge badge-topic">${esc(p.topic_bucket)}</span>
               <span class="badge-date">发表 ${esc(p.publication_date || "-")} · 归档 ${esc(p.digest_date || "-")}</span>
+              ${fbStatus === "off" ? `<button class="mini-btn" data-toggle-off-expand="${esc(p.id)}">收起偏题卡片</button>` : ""}
             </div>
-            <button class="star-btn ${isStarred ? "is-starred" : ""}" data-star-id="${esc(p.id)}" aria-label="收藏到精读夹">
-              ${isStarred ? "★ 已收藏" : "☆ 想精读"}
-            </button>
+            ${renderFeedbackGroupHtml(p.id, true)}
           </div>
 
           <h3 class="paper-title">${esc(primaryTitle)}</h3>
@@ -541,6 +752,8 @@
             <span class="paper-journal">${esc(p.journal)}<span style="font-weight:400;color:var(--text-muted)">（${esc(p.journal_tier)}）</span></span>
             ${authorsStr ? `<span>${esc(authorsStr)}${esc(instStr)}</span>` : ""}
           </div>
+
+          ${noteBarHtml}
 
           ${conceptChipsHtml || methodChipsHtml ? `<div class="concept-row">${conceptChipsHtml}${methodChipsHtml}</div>` : ""}
 
@@ -580,19 +793,59 @@
       })
       .join("");
 
-    listEl.querySelectorAll("[data-star-id]").forEach((btn) => {
+    listEl.querySelectorAll("[data-fb-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const id = btn.dataset.starId;
-        if (state.starred.has(id)) {
-          state.starred.delete(id);
-          showToast("已从精读夹移除");
-        } else {
-          state.starred.add(id);
-          showToast("已加入本地精读夹");
-        }
-        saveStars();
-        updateStarUI();
+        setPaperFeedback(btn.dataset.fbId, btn.dataset.fbStatus);
+      });
+    });
+
+    listEl.querySelectorAll("[data-toggle-off-expand]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.toggleOffExpand;
+        if (state.expandedOffIds.has(id)) state.expandedOffIds.delete(id);
+        else state.expandedOffIds.add(id);
         renderPapers();
+      });
+    });
+
+    listEl.querySelectorAll("[data-note-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.noteToggle;
+        state.editingNoteId = state.editingNoteId === id ? null : id;
+        renderPapers();
+        if (state.editingNoteId === id) {
+          requestAnimationFrame(() => {
+            const input = listEl.querySelector(`[data-note-input="${CSS.escape(id)}"]`);
+            if (input) input.focus();
+          });
+        }
+      });
+    });
+
+    listEl.querySelectorAll("[data-note-save]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.noteSave;
+        const input = listEl.querySelector(`[data-note-input="${CSS.escape(id)}"]`);
+        setPaperNote(id, input ? input.value : "");
+      });
+    });
+
+    listEl.querySelectorAll("[data-note-cancel]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.editingNoteId = null;
+        renderPapers();
+      });
+    });
+
+    listEl.querySelectorAll("[data-note-input]").forEach((input) => {
+      input.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          setPaperNote(input.dataset.noteInput, input.value);
+        } else if (ev.key === "Escape") {
+          state.editingNoteId = null;
+          renderPapers();
+        }
       });
     });
 
@@ -1134,6 +1387,10 @@
       </div>
       <h3 class="inspector-title">${esc(paper.zh_title || paper.title)}</h3>
       <div class="inspector-meta">${esc(paper.journal)} · 发表 ${esc(paper.publication_date || "-")}</div>
+      <div class="inspector-feedback">
+        <span class="inspector-feedback-label">本机反馈</span>
+        ${renderFeedbackGroupHtml(paper.id, false)}
+      </div>
       ${paper.one_sentence_tldr ? `<div class="inspector-tldr">${esc(paper.one_sentence_tldr)}</div>` : ""}
 
       <div class="inspector-section-label">概念坐标（点击在图谱中聚焦）</div>
@@ -1149,6 +1406,12 @@
         ${primaryUrl ? `<a class="action-link" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">${isCssci ? "知网题录 ↗" : "DOI 原文 ↗"}</a>` : ""}
       </div>
     `;
+
+    panel.querySelectorAll("[data-fb-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setPaperFeedback(btn.dataset.fbId, btn.dataset.fbStatus);
+      });
+    });
 
     panel.querySelectorAll("[data-inspect-node]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1307,9 +1570,9 @@
         state.track = "all";
         state.concept = "all";
         state.method = "all";
-        state.starredOnly = false;
+        state.feedbackFilter = "all";
         updateTrackButtons();
-        updateStarUI();
+        updateFeedbackUI();
         renderIssueStrip();
         renderTopicPills();
         renderPapers();
@@ -1453,29 +1716,107 @@
     });
   }
 
-  function exportStarredMarkdown() {
-    const starredPapers = (state.data.papers || []).filter((p) => state.starred.has(p.id));
-    if (!starredPapers.length) return;
-    const lines = [`# 精读待办文献清单（导出于 ${new Date().toISOString().slice(0, 10)}）`, ""];
-    starredPapers.forEach((p, idx) => {
-      lines.push(`## ${idx + 1}. ${p.zh_title || p.title}`);
-      if (p.source_track === "overseas" && p.title) lines.push(`- 英文原题：${p.title}`);
-      lines.push(`- 期刊：*${p.journal}*（${p.journal_tier}）｜发表日期：${p.publication_date}`);
-      lines.push(`- 专题：${p.topic_bucket}`);
-      if (p.doi) lines.push(`- DOI：${p.doi}`);
-      if (p.cnki_url) lines.push(`- 知网：${p.cnki_url}`);
-      if (p.one_sentence_tldr) lines.push(`- 核心结论：${p.one_sentence_tldr}`);
-      if (p.takeaway) lines.push(`- 可借鉴启示：${p.takeaway}`);
+  function exportFeedbackPackage() {
+    const papers = state.data.papers || [];
+    const rated = [];
+    for (const p of papers) {
+      const fb = state.feedback.get(p.id);
+      if (fb) rated.push({ paper: p, fb });
+    }
+    if (!rated.length) return;
+
+    const today = new Date().toISOString().slice(0, 10);
+    const stars = rated.filter((x) => x.fb.status === "star");
+    const fits = rated.filter((x) => x.fb.status === "fit");
+    const offs = rated.filter((x) => x.fb.status === "off");
+
+    const lines = [
+      `# 学术坐标系 · 本机阅读反馈复盘包（${today}）`,
+      "",
+      `> **导出时间**：${today} ｜ **总归档**：${papers.length} 篇 ｜ **已标注**：${rated.length} 篇（★ 精读 ${stars.length} ｜ ✓ 切题 ${fits.length} ｜ ✕ 偏题 ${offs.length}）`,
+      "",
+      "本文件由浏览器本地标注一键导出，可直接用于满月检索策略调优、抽题权重校准与图谱概念词表迭代。",
+      ""
+    ];
+
+    lines.push(`## 一、★ 精读（强正样本，${stars.length} 篇）`, "");
+    if (!stars.length) {
+      lines.push("*暂无标注。*", "");
+    } else {
+      stars.forEach(({ paper: p, fb }, idx) => {
+        lines.push(`### ${idx + 1}. ${p.zh_title || p.title}`);
+        if (p.source_track === "overseas" && p.title) lines.push(`- 英文原题：${p.title}`);
+        lines.push(`- 期刊：*${p.journal}*（${p.journal_tier}）｜发表：${p.publication_date}｜专题：${p.topic_bucket}`);
+        if (fb.note) lines.push(`- 本机备注：${fb.note}`);
+        if (p.doi) lines.push(`- DOI：${p.doi}`);
+        if (p.cnki_url) lines.push(`- 知网：${p.cnki_url}`);
+        if (p.one_sentence_tldr) lines.push(`- 核心结论：${p.one_sentence_tldr}`);
+        if (p.takeaway) lines.push(`- 可借鉴启示：${p.takeaway}`);
+        lines.push("");
+      });
+    }
+
+    lines.push(`## 二、✓ 切题（温和正样本，${fits.length} 篇）`, "");
+    if (!fits.length) {
+      lines.push("*暂无标注。*", "");
+    } else {
+      lines.push("| 轨道 | 专题 | 期刊 | 题名 | 备注 | 链接 |");
+      lines.push("| --- | --- | --- | --- | --- | --- |");
+      fits.forEach(({ paper: p, fb }) => {
+        const track = p.source_track === "cssci" ? "中文" : "海外";
+        const link = p.doi ? `[DOI](${p.doi})` : p.cnki_url ? `[知网](${p.cnki_url})` : "-";
+        lines.push(`| ${track} | ${shortTopic(p.topic_bucket)} | *${p.journal}* | ${String(p.zh_title || p.title).replace(/\|/g, "｜")} | ${String(fb.note || "-").replace(/\|/g, "｜")} | ${link} |`);
+      });
       lines.push("");
-    });
+    }
+
+    lines.push(`## 三、✕ 偏题（负样本 · 检索调优依据，${offs.length} 篇）`, "");
+    if (!offs.length) {
+      lines.push("*暂无标注。*", "");
+    } else {
+      lines.push("| 轨道 | 专题 | 期刊 | 题名 | 概念标签 | 备注 |");
+      lines.push("| --- | --- | --- | --- | --- | --- |");
+      offs.forEach(({ paper: p, fb }) => {
+        const track = p.source_track === "cssci" ? "中文" : "海外";
+        const concepts = (p.concepts || []).map((cid) => state.conceptMap.get(cid)?.short || cid).join("、") || "-";
+        lines.push(`| ${track} | ${shortTopic(p.topic_bucket)} | *${p.journal}* | ${String(p.zh_title || p.title).replace(/\|/g, "｜")} | ${concepts} | ${String(fb.note || "-").replace(/\|/g, "｜")} |`);
+      });
+      lines.push("");
+    }
+
+    const structured = {
+      exported_at: new Date().toISOString(),
+      total_archive: papers.length,
+      summary: { star: stars.length, fit: fits.length, off: offs.length },
+      items: rated.map(({ paper: p, fb }) => ({
+        id: p.id,
+        status: fb.status,
+        note: fb.note,
+        updated_at: fb.updated_at,
+        source_track: p.source_track,
+        topic_bucket: p.topic_bucket,
+        journal: p.journal,
+        publication_date: p.publication_date,
+        digest_date: p.digest_date,
+        zh_title: p.zh_title,
+        title: p.title,
+        concepts: p.concepts || [],
+        methods: p.methods || [],
+        doi: p.doi || "",
+        cnki_url: p.cnki_url || ""
+      }))
+    };
+
+    lines.push("## 四、结构化反馈数据（供自动调优脚本读取）", "", "```json", JSON.stringify(structured, null, 2), "```", "");
+
     const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `图情精读清单_${new Date().toISOString().slice(0, 10)}.md`;
+    a.download = `学术坐标系_反馈复盘包_${today}.md`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast(`已导出 ${starredPapers.length} 篇精读清单`);
+    showToast(`已导出反馈复盘包（共 ${rated.length} 篇标注）`);
   }
 
   function bindEvents() {
@@ -1529,18 +1870,22 @@
       });
     });
 
-    const toggleStarredOnly = () => {
-      state.starredOnly = !state.starredOnly;
-      if (state.starredOnly) {
+    document.getElementById("readingListBtn").addEventListener("click", () => {
+      state.feedbackFilter = state.feedbackFilter === "star" ? "all" : "star";
+      if (state.feedbackFilter === "star") {
         state.issueDate = "all";
         setView("column");
         renderIssueStrip();
       }
-      updateStarUI();
+      updateFeedbackUI();
       renderPapers();
-    };
-    document.getElementById("starredOnlyBtn").addEventListener("click", toggleStarredOnly);
-    document.getElementById("readingListBtn").addEventListener("click", toggleStarredOnly);
+    });
+
+    document.getElementById("hideOffBtn").addEventListener("click", () => {
+      state.hideOffTopic = !state.hideOffTopic;
+      updateFeedbackUI();
+      renderPapers();
+    });
 
     const expandAllBtn = document.getElementById("expandAllBtn");
     expandAllBtn.addEventListener("click", () => {
@@ -1551,7 +1896,7 @@
       renderPapers();
     });
 
-    document.getElementById("exportStarsBtn").addEventListener("click", exportStarredMarkdown);
+    document.getElementById("exportFeedbackBtn").addEventListener("click", exportFeedbackPackage);
 
     // Graph controls
     document.querySelectorAll("#graphModeSegment .seg-btn").forEach((btn) => {
@@ -1582,7 +1927,7 @@
 
   async function boot() {
     initTheme();
-    loadStars();
+    loadFeedback();
 
     if (window.__SITE_DATA__) {
       state.data = window.__SITE_DATA__;
@@ -1601,7 +1946,7 @@
     renderTopicsView();
     renderReservedView();
     renderAboutView();
-    updateStarUI();
+    updateFeedbackUI();
     bindEvents();
     renderPapers();
   }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T01:14:01.712Z",
+  "generated_at": "2027-01-01T01:01:42.149Z",
   "profile": {
     "site_title": "Echo Yu · 学术坐标系",
     "owner_name": "Echo Yu",
@@ -49,22 +49,22 @@
     ]
   },
   "stats": {
-    "total_papers": 27,
-    "cssci_count": 13,
-    "overseas_count": 14,
-    "issue_count": 7,
-    "journal_count": 17,
-    "latest_digest_date": "2026-12-31",
-    "overseas_backfill_month": "2026-06",
+    "total_papers": 31,
+    "cssci_count": 15,
+    "overseas_count": 16,
+    "issue_count": 8,
+    "journal_count": 19,
+    "latest_digest_date": "2027-01-01",
+    "overseas_backfill_month": "2026-05",
     "topic_counts": {
-      "专题A｜智能体与学科服务": 7,
-      "专题B｜学术评价与科研诚信": 9,
-      "专题C｜AI素养与信息行为": 5,
-      "专题D｜开放科学与知识组织": 4,
+      "专题A｜智能体与学科服务": 8,
+      "专题B｜学术评价与科研诚信": 10,
+      "专题C｜AI素养与信息行为": 6,
+      "专题D｜开放科学与知识组织": 5,
       "综合前沿": 2
     },
-    "relation_edges": 48,
-    "bilingual_bridges": 57
+    "relation_edges": 57,
+    "bilingual_bridges": 73
   },
   "topic_order": [
     "专题A｜智能体与学科服务",
@@ -74,6 +74,14 @@
     "综合前沿"
   ],
   "issues": [
+    {
+      "digest_date": "2027-01-01",
+      "title": "图情前沿每日粗读（2027-01-01）｜LLM与专家期刊分级对比、高校馆GenAI科研支持与知识图谱分割",
+      "opening_lead": "本期（2027-01-01）采用中2英2配对，中文选自《图书情报知识》《数据分析与知识发现》（储备池余2篇），海外回溯至2026年5月《Scientometrics》《Information Research》。四篇聚焦App未成年人模式、知识图谱视觉分割、LLM期刊评价对比及高校馆GenAI支持综述。",
+      "closing_note": "方法观察：海外两篇分别示范了混淆矩阵对比LLM期刊分级、PRISMA+VOSviewer系统综述；中文则采用App漫游评价与智能体构建知识图谱，均具可复现性。",
+      "backfill_note": "海外回溯至 2026-05（已完成 2026-12 至 2026-06，本次由 OpenAlex 命中 68 篇有效摘要候选）；中文 CSSCI 储备池本次抽取 2 篇后剩余 2 篇（<4 篇低库存提醒）",
+      "paper_count": 4
+    },
     {
       "digest_date": "2026-12-31",
       "title": "图情前沿每日粗读（2026-12-31）｜古籍AIGC协同评价、ACRL素养模型与科学计量AI边界",
@@ -137,10 +145,12 @@
         "id": "llm-genai",
         "label": "大语言模型与生成式AI",
         "short": "LLM / GenAI",
-        "total": 13,
+        "total": 15,
         "cssci": 6,
-        "overseas": 7,
+        "overseas": 9,
         "paper_ids": [
+          "doi-10-47989-ir31263101",
+          "doi-10-1007-s11192-026-05644-8",
           "p-tnqvta",
           "doi-10-1007-s11192-026-05667-1",
           "doi-10-11645-20-1-883",
@@ -160,10 +170,11 @@
         "id": "library-transform",
         "label": "图书馆转型与知识服务",
         "short": "图书馆服务转型",
-        "total": 8,
+        "total": 9,
         "cssci": 4,
-        "overseas": 4,
+        "overseas": 5,
         "paper_ids": [
+          "doi-10-47989-ir31263101",
           "doi-10-11645-20-1-883",
           "doi-10-16603-j-issn1002-1027-2026-06-004",
           "doi-10-13663-j-cnki-lj-2026-11-006",
@@ -178,10 +189,11 @@
         "id": "scientometrics-eval",
         "label": "科学计量与期刊/机构评估",
         "short": "科学计量评估",
-        "total": 8,
+        "total": 9,
         "cssci": 3,
-        "overseas": 5,
+        "overseas": 6,
         "paper_ids": [
+          "doi-10-1007-s11192-026-05644-8",
           "doi-10-1007-s11192-026-05667-1",
           "doi-10-1007-s11192-026-05698-8",
           "doi-10-13663-j-cnki-lj-2026-11-006",
@@ -190,6 +202,22 @@
           "doi-10-1007-s11192-026-05765-0",
           "p-2wg06h",
           "doi-10-1108-jd-05-2026-0255"
+        ]
+      },
+      {
+        "id": "ai-literacy",
+        "label": "AI素养、伦理与信息行为",
+        "short": "AI素养与伦理",
+        "total": 6,
+        "cssci": 2,
+        "overseas": 4,
+        "paper_ids": [
+          "doi-10-47989-ir31263101",
+          "doi-10-11645-20-1-883",
+          "doi-10-15941-j-cnki-issn1001-0424-2026-11-009",
+          "doi-10-1002-asi-70124",
+          "doi-10-15941-j-cnki-issn1001-0424-20261222-001",
+          "doi-10-5860-crl-87-6-750"
         ]
       },
       {
@@ -209,6 +237,22 @@
         ]
       },
       {
+        "id": "open-infra-kg",
+        "label": "开放基础设施与学术知识图谱",
+        "short": "开放图谱设施",
+        "total": 6,
+        "cssci": 1,
+        "overseas": 5,
+        "paper_ids": [
+          "p-4ugomp",
+          "doi-10-1007-s11192-026-05732-9",
+          "doi-10-1108-jd-05-2026-0311",
+          "doi-10-1007-s11192-026-05765-0",
+          "doi-10-1162-qss-a-506",
+          "doi-10-1108-jd-05-2026-0255"
+        ]
+      },
+      {
         "id": "multi-agent",
         "label": "多智能体与人智协同",
         "short": "智能体协同",
@@ -221,36 +265,6 @@
           "doi-10-13366-j-dik-2026-05-006",
           "p-2wg06h",
           "p-efpzl3"
-        ]
-      },
-      {
-        "id": "ai-literacy",
-        "label": "AI素养、伦理与信息行为",
-        "short": "AI素养与伦理",
-        "total": 5,
-        "cssci": 2,
-        "overseas": 3,
-        "paper_ids": [
-          "doi-10-11645-20-1-883",
-          "doi-10-15941-j-cnki-issn1001-0424-2026-11-009",
-          "doi-10-1002-asi-70124",
-          "doi-10-15941-j-cnki-issn1001-0424-20261222-001",
-          "doi-10-5860-crl-87-6-750"
-        ]
-      },
-      {
-        "id": "open-infra-kg",
-        "label": "开放基础设施与学术知识图谱",
-        "short": "开放图谱设施",
-        "total": 5,
-        "cssci": 0,
-        "overseas": 5,
-        "paper_ids": [
-          "doi-10-1007-s11192-026-05732-9",
-          "doi-10-1108-jd-05-2026-0311",
-          "doi-10-1007-s11192-026-05765-0",
-          "doi-10-1162-qss-a-506",
-          "doi-10-1108-jd-05-2026-0255"
         ]
       },
       {
@@ -312,10 +326,12 @@
       {
         "id": "method-review-framework",
         "label": "系统综述 / 案例与框架建构",
-        "total": 11,
+        "total": 13,
         "cssci": 8,
-        "overseas": 3,
+        "overseas": 5,
         "paper_ids": [
+          "doi-10-47989-ir31263101",
+          "doi-10-1007-s11192-026-05644-8",
           "p-i9lpcr",
           "doi-10-16603-j-issn1002-1027-2026-06-004",
           "doi-10-13366-j-dik-2026-05-006",
@@ -332,10 +348,11 @@
       {
         "id": "method-bibliometrics",
         "label": "文献计量 / 图谱 / 跨库消歧",
-        "total": 7,
+        "total": 8,
         "cssci": 2,
-        "overseas": 5,
+        "overseas": 6,
         "paper_ids": [
+          "doi-10-1007-s11192-026-05644-8",
           "doi-10-1007-s11192-026-05667-1",
           "doi-10-1007-s11192-026-05698-8",
           "doi-10-1007-s11192-026-05732-9",
@@ -401,7 +418,7 @@
       {
         "source": "p-5yen64",
         "target": "doi-10-1515-jdis-2026-0102",
-        "score": 8.2,
+        "score": 8.47,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -419,7 +436,7 @@
       {
         "source": "doi-10-1108-jd-05-2026-0311",
         "target": "doi-10-1108-jd-05-2026-0255",
-        "score": 7.21,
+        "score": 7.33,
         "relation_type": "concept_cluster",
         "is_bilingual_bridge": false,
         "shared_concepts": [
@@ -436,7 +453,7 @@
       {
         "source": "doi-10-1108-jd-03-2026-0132",
         "target": "doi-10-1177-01655515261496509",
-        "score": 6.97,
+        "score": 7.13,
         "relation_type": "concept_cluster",
         "is_bilingual_bridge": false,
         "shared_concepts": [
@@ -453,7 +470,7 @@
       {
         "source": "doi-10-1007-s11192-026-05667-1",
         "target": "p-2wg06h",
-        "score": 6.71,
+        "score": 6.87,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -486,9 +503,25 @@
         "reason": "共涉「开放图谱设施」「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
       },
       {
+        "source": "doi-10-47989-ir31263101",
+        "target": "doi-10-11645-20-1-883",
+        "score": 6.46,
+        "relation_type": "concept_cluster",
+        "is_bilingual_bridge": false,
+        "shared_concepts": [
+          "llm-genai",
+          "library-transform",
+          "ai-literacy"
+        ],
+        "shared_methods": [],
+        "same_topic": false,
+        "same_journal": false,
+        "reason": "共涉「图书馆服务转型」「AI素养与伦理」"
+      },
+      {
         "source": "doi-10-16603-j-issn1002-1027-2026-06-004",
         "target": "p-efpzl3",
-        "score": 6.28,
+        "score": 6.44,
         "relation_type": "concept_cluster",
         "is_bilingual_bridge": false,
         "shared_concepts": [
@@ -501,6 +534,41 @@
         "same_topic": true,
         "same_journal": false,
         "reason": "共涉「智能体协同」「图书馆服务转型」 · 同用「系统综述 / 案例与框架建构」"
+      },
+      {
+        "source": "doi-10-47989-ir31263101",
+        "target": "doi-10-1108-jd-03-2026-0132",
+        "score": 6.39,
+        "relation_type": "concept_cluster",
+        "is_bilingual_bridge": false,
+        "shared_concepts": [
+          "llm-genai",
+          "library-transform"
+        ],
+        "shared_methods": [
+          "method-review-framework"
+        ],
+        "same_topic": true,
+        "same_journal": false,
+        "reason": "共涉「图书馆服务转型」 · 同用「系统综述 / 案例与框架建构」"
+      },
+      {
+        "source": "doi-10-13366-j-dik-2026-05-006",
+        "target": "p-efpzl3",
+        "score": 6.31,
+        "relation_type": "concept_cluster",
+        "is_bilingual_bridge": false,
+        "shared_concepts": [
+          "llm-genai",
+          "multi-agent"
+        ],
+        "shared_methods": [
+          "method-agent-sim",
+          "method-review-framework"
+        ],
+        "same_topic": true,
+        "same_journal": false,
+        "reason": "共涉「智能体协同」 · 同用「多智能体系统与仿真验证」"
       },
       {
         "source": "doi-10-15941-j-cnki-issn1001-0424-20261222-001",
@@ -518,24 +586,6 @@
         "same_topic": true,
         "same_journal": false,
         "reason": "共涉「图书馆服务转型」「AI素养与伦理」 · 同用「问卷实证 / SEM / KANO-QFD」"
-      },
-      {
-        "source": "doi-10-13366-j-dik-2026-05-006",
-        "target": "p-efpzl3",
-        "score": 6.17,
-        "relation_type": "concept_cluster",
-        "is_bilingual_bridge": false,
-        "shared_concepts": [
-          "llm-genai",
-          "multi-agent"
-        ],
-        "shared_methods": [
-          "method-agent-sim",
-          "method-review-framework"
-        ],
-        "same_topic": true,
-        "same_journal": false,
-        "reason": "共涉「智能体协同」 · 同用「多智能体系统与仿真验证」"
       },
       {
         "source": "doi-10-1007-s11192-026-05732-9",
@@ -574,7 +624,7 @@
       {
         "source": "doi-10-1162-qss-a-506",
         "target": "doi-10-1515-jdis-2026-0102",
-        "score": 5.6,
+        "score": 5.74,
         "relation_type": "concept_cluster",
         "is_bilingual_bridge": false,
         "shared_concepts": [
@@ -589,39 +639,9 @@
         "reason": "共涉「引文语境语义」 · 同用「LLM/NLP语义标注与主题建模」"
       },
       {
-        "source": "doi-10-11645-20-1-883",
-        "target": "doi-10-15941-j-cnki-issn1001-0424-20261222-001",
-        "score": 5.18,
-        "relation_type": "bilingual_bridge",
-        "is_bilingual_bridge": true,
-        "shared_concepts": [
-          "library-transform",
-          "ai-literacy"
-        ],
-        "shared_methods": [],
-        "same_topic": true,
-        "same_journal": false,
-        "reason": "共涉「图书馆服务转型」「AI素养与伦理」"
-      },
-      {
-        "source": "doi-10-11645-20-1-883",
-        "target": "doi-10-5860-crl-87-6-750",
-        "score": 5.18,
-        "relation_type": "concept_cluster",
-        "is_bilingual_bridge": false,
-        "shared_concepts": [
-          "library-transform",
-          "ai-literacy"
-        ],
-        "shared_methods": [],
-        "same_topic": true,
-        "same_journal": false,
-        "reason": "共涉「图书馆服务转型」「AI素养与伦理」"
-      },
-      {
         "source": "doi-10-1108-jd-05-2026-0311",
         "target": "doi-10-1002-asi-70124",
-        "score": 5.11,
+        "score": 5.38,
         "relation_type": "concept_cluster",
         "is_bilingual_bridge": false,
         "shared_concepts": [
@@ -636,7 +656,7 @@
       {
         "source": "doi-10-13366-j-dik-2026-05-006",
         "target": "p-2wg06h",
-        "score": 5.07,
+        "score": 5.21,
         "relation_type": "concept_cluster",
         "is_bilingual_bridge": false,
         "shared_concepts": [
@@ -653,7 +673,7 @@
       {
         "source": "p-2wg06h",
         "target": "p-efpzl3",
-        "score": 5.07,
+        "score": 5.21,
         "relation_type": "concept_cluster",
         "is_bilingual_bridge": false,
         "shared_concepts": [
@@ -668,9 +688,39 @@
         "reason": "共涉「智能体协同」 · 同用「多智能体系统与仿真验证」"
       },
       {
+        "source": "doi-10-11645-20-1-883",
+        "target": "doi-10-15941-j-cnki-issn1001-0424-20261222-001",
+        "score": 5.18,
+        "relation_type": "bilingual_bridge",
+        "is_bilingual_bridge": true,
+        "shared_concepts": [
+          "library-transform",
+          "ai-literacy"
+        ],
+        "shared_methods": [],
+        "same_topic": true,
+        "same_journal": false,
+        "reason": "共涉「图书馆服务转型」「AI素养与伦理」"
+      },
+      {
+        "source": "doi-10-11645-20-1-883",
+        "target": "doi-10-5860-crl-87-6-750",
+        "score": 5.18,
+        "relation_type": "concept_cluster",
+        "is_bilingual_bridge": false,
+        "shared_concepts": [
+          "library-transform",
+          "ai-literacy"
+        ],
+        "shared_methods": [],
+        "same_topic": true,
+        "same_journal": false,
+        "reason": "共涉「图书馆服务转型」「AI素养与伦理」"
+      },
+      {
         "source": "doi-10-13366-j-dik-2026-05-006",
         "target": "doi-10-1108-jd-03-2026-0132",
-        "score": 4.92,
+        "score": 5.05,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -685,9 +735,26 @@
         "reason": "共涉「AI治理与风险」 · 同用「系统综述 / 案例与框架建构」"
       },
       {
+        "source": "doi-10-1007-s11192-026-05644-8",
+        "target": "doi-10-1007-s11192-026-05667-1",
+        "score": 5.04,
+        "relation_type": "concept_cluster",
+        "is_bilingual_bridge": false,
+        "shared_concepts": [
+          "llm-genai",
+          "scientometrics-eval"
+        ],
+        "shared_methods": [
+          "method-bibliometrics"
+        ],
+        "same_topic": true,
+        "same_journal": true,
+        "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
+      },
+      {
         "source": "doi-10-1162-qss-a-506",
         "target": "p-5yen64",
-        "score": 4.75,
+        "score": 4.89,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -702,9 +769,26 @@
         "reason": "共涉「引文语境语义」 · 同用「LLM/NLP语义标注与主题建模」"
       },
       {
+        "source": "doi-10-1007-s11192-026-05644-8",
+        "target": "p-e0b81c",
+        "score": 4.86,
+        "relation_type": "bilingual_bridge",
+        "is_bilingual_bridge": true,
+        "shared_concepts": [
+          "scientometrics-eval"
+        ],
+        "shared_methods": [
+          "method-bibliometrics",
+          "method-review-framework"
+        ],
+        "same_topic": true,
+        "same_journal": false,
+        "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
+      },
+      {
         "source": "p-e0b81c",
         "target": "p-2wg06h",
-        "score": 4.68,
+        "score": 4.71,
         "relation_type": "concept_cluster",
         "is_bilingual_bridge": false,
         "shared_concepts": [
@@ -719,9 +803,9 @@
         "reason": "共涉「科学计量评估」 · 同用「LLM/NLP语义标注与主题建模」"
       },
       {
-        "source": "doi-10-1108-jd-03-2026-0132",
+        "source": "doi-10-47989-ir31263101",
         "target": "p-efpzl3",
-        "score": 4.67,
+        "score": 4.69,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -738,7 +822,7 @@
       {
         "source": "doi-10-16603-j-issn1002-1027-2026-06-004",
         "target": "p-tbkrx2",
-        "score": 4.55,
+        "score": 4.68,
         "relation_type": "concept_cluster",
         "is_bilingual_bridge": false,
         "shared_concepts": [
@@ -752,9 +836,55 @@
         "reason": "共涉「AI4Science」 · 同用「系统综述 / 案例与框架建构」"
       },
       {
+        "source": "doi-10-47989-ir31263101",
+        "target": "doi-10-15941-j-cnki-issn1001-0424-20261222-001",
+        "score": 4.68,
+        "relation_type": "bilingual_bridge",
+        "is_bilingual_bridge": true,
+        "shared_concepts": [
+          "library-transform",
+          "ai-literacy"
+        ],
+        "shared_methods": [],
+        "same_topic": false,
+        "same_journal": false,
+        "reason": "共涉「图书馆服务转型」「AI素养与伦理」"
+      },
+      {
+        "source": "doi-10-47989-ir31263101",
+        "target": "doi-10-5860-crl-87-6-750",
+        "score": 4.68,
+        "relation_type": "concept_cluster",
+        "is_bilingual_bridge": false,
+        "shared_concepts": [
+          "library-transform",
+          "ai-literacy"
+        ],
+        "shared_methods": [],
+        "same_topic": false,
+        "same_journal": false,
+        "reason": "共涉「图书馆服务转型」「AI素养与伦理」"
+      },
+      {
+        "source": "doi-10-47989-ir31263101",
+        "target": "doi-10-1177-01655515261496509",
+        "score": 4.61,
+        "relation_type": "concept_cluster",
+        "is_bilingual_bridge": false,
+        "shared_concepts": [
+          "library-transform"
+        ],
+        "shared_methods": [
+          "method-review-framework"
+        ],
+        "same_topic": true,
+        "same_journal": false,
+        "reason": "共涉「图书馆服务转型」 · 同用「系统综述 / 案例与框架建构」"
+      },
+      {
         "source": "doi-10-15941-j-cnki-issn1001-0424-2026-11-009",
         "target": "doi-10-15941-j-cnki-issn1001-0424-20261222-001",
-        "score": 4.49,
+        "score": 4.47,
         "relation_type": "concept_cluster",
         "is_bilingual_bridge": false,
         "shared_concepts": [
@@ -768,25 +898,9 @@
         "reason": "共涉「AI素养与伦理」 · 同用「问卷实证 / SEM / KANO-QFD」"
       },
       {
-        "source": "doi-10-1007-s11192-026-05698-8",
-        "target": "doi-10-1007-s11192-026-05765-0",
-        "score": 4.43,
-        "relation_type": "concept_cluster",
-        "is_bilingual_bridge": false,
-        "shared_concepts": [
-          "scientometrics-eval"
-        ],
-        "shared_methods": [
-          "method-bibliometrics"
-        ],
-        "same_topic": false,
-        "same_journal": true,
-        "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
-      },
-      {
         "source": "doi-10-1002-asi-70104",
         "target": "doi-10-1108-jd-05-2026-0311",
-        "score": 4.32,
+        "score": 4.46,
         "relation_type": "concept_cluster",
         "is_bilingual_bridge": false,
         "shared_concepts": [
@@ -802,7 +916,7 @@
       {
         "source": "doi-10-1002-asi-70104",
         "target": "doi-10-1108-jd-05-2026-0255",
-        "score": 4.32,
+        "score": 4.46,
         "relation_type": "concept_cluster",
         "is_bilingual_bridge": false,
         "shared_concepts": [
@@ -816,9 +930,25 @@
         "reason": "共涉「学术诚信核验」 · 同用「核验管线与学术记录审计」"
       },
       {
+        "source": "doi-10-1007-s11192-026-05698-8",
+        "target": "doi-10-1007-s11192-026-05765-0",
+        "score": 4.46,
+        "relation_type": "concept_cluster",
+        "is_bilingual_bridge": false,
+        "shared_concepts": [
+          "scientometrics-eval"
+        ],
+        "shared_methods": [
+          "method-bibliometrics"
+        ],
+        "same_topic": false,
+        "same_journal": true,
+        "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
+      },
+      {
         "source": "p-e0b81c",
         "target": "doi-10-1515-jdis-2026-0102",
-        "score": 4.32,
+        "score": 4.46,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -834,7 +964,7 @@
       {
         "source": "p-e0b81c",
         "target": "p-5yen64",
-        "score": 4.32,
+        "score": 4.46,
         "relation_type": "concept_cluster",
         "is_bilingual_bridge": false,
         "shared_concepts": [
@@ -848,9 +978,24 @@
         "reason": "共涉「引文语境语义」 · 同用「LLM/NLP语义标注与主题建模」"
       },
       {
+        "source": "doi-10-47989-ir31263101",
+        "target": "doi-10-1002-asi-70124",
+        "score": 4.3,
+        "relation_type": "concept_cluster",
+        "is_bilingual_bridge": false,
+        "shared_concepts": [
+          "llm-genai",
+          "ai-literacy"
+        ],
+        "shared_methods": [],
+        "same_topic": false,
+        "same_journal": false,
+        "reason": "共涉「AI素养与伦理」"
+      },
+      {
         "source": "doi-10-16603-j-issn1002-1027-2026-06-004",
         "target": "doi-10-13366-j-dik-2026-05-006",
-        "score": 4.14,
+        "score": 4.27,
         "relation_type": "concept_cluster",
         "is_bilingual_bridge": false,
         "shared_concepts": [
@@ -864,9 +1009,41 @@
         "reason": "共涉「智能体协同」 · 同用「系统综述 / 案例与框架建构」"
       },
       {
+        "source": "doi-10-1007-s11192-026-05644-8",
+        "target": "p-2wg06h",
+        "score": 4.19,
+        "relation_type": "bilingual_bridge",
+        "is_bilingual_bridge": true,
+        "shared_concepts": [
+          "llm-genai",
+          "scientometrics-eval"
+        ],
+        "shared_methods": [
+          "method-bibliometrics"
+        ],
+        "same_topic": false,
+        "same_journal": false,
+        "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
+      },
+      {
+        "source": "doi-10-1002-asi-70104",
+        "target": "doi-10-1002-asi-70124",
+        "score": 4.14,
+        "relation_type": "concept_cluster",
+        "is_bilingual_bridge": false,
+        "shared_concepts": [
+          "llm-genai",
+          "scholarly-integrity"
+        ],
+        "shared_methods": [],
+        "same_topic": false,
+        "same_journal": true,
+        "reason": "共涉「学术诚信核验」"
+      },
+      {
         "source": "doi-10-15941-j-cnki-issn1001-0424-2026-11-009",
         "target": "doi-10-5860-crl-87-6-750",
-        "score": 4.14,
+        "score": 4.12,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -880,40 +1057,9 @@
         "reason": "共涉「AI素养与伦理」 · 同用「问卷实证 / SEM / KANO-QFD」"
       },
       {
-        "source": "doi-10-1007-s11192-026-05667-1",
-        "target": "doi-10-1007-s11192-026-05698-8",
-        "score": 4.08,
-        "relation_type": "concept_cluster",
-        "is_bilingual_bridge": false,
-        "shared_concepts": [
-          "scientometrics-eval"
-        ],
-        "shared_methods": [
-          "method-bibliometrics"
-        ],
-        "same_topic": true,
-        "same_journal": true,
-        "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
-      },
-      {
-        "source": "doi-10-1002-asi-70104",
-        "target": "doi-10-1002-asi-70124",
-        "score": 4,
-        "relation_type": "concept_cluster",
-        "is_bilingual_bridge": false,
-        "shared_concepts": [
-          "llm-genai",
-          "scholarly-integrity"
-        ],
-        "shared_methods": [],
-        "same_topic": false,
-        "same_journal": true,
-        "reason": "共涉「学术诚信核验」"
-      },
-      {
         "source": "doi-10-1108-jd-05-2026-0311",
         "target": "p-bbirrn",
-        "score": 3.99,
+        "score": 4.12,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -929,7 +1075,7 @@
       {
         "source": "doi-10-13366-j-dik-2026-05-006",
         "target": "doi-10-1177-01655515261496509",
-        "score": 3.99,
+        "score": 4.12,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -943,39 +1089,41 @@
         "reason": "共涉「AI治理与风险」 · 同用「系统综述 / 案例与框架建构」"
       },
       {
-        "source": "doi-10-11645-20-1-883",
-        "target": "doi-10-15941-j-cnki-issn1001-0424-2026-11-009",
-        "score": 3.97,
-        "relation_type": "bilingual_bridge",
-        "is_bilingual_bridge": true,
+        "source": "doi-10-1007-s11192-026-05667-1",
+        "target": "doi-10-1007-s11192-026-05698-8",
+        "score": 4.11,
+        "relation_type": "concept_cluster",
+        "is_bilingual_bridge": false,
         "shared_concepts": [
-          "llm-genai",
-          "ai-literacy"
+          "scientometrics-eval"
         ],
-        "shared_methods": [],
+        "shared_methods": [
+          "method-bibliometrics"
+        ],
         "same_topic": true,
-        "same_journal": false,
-        "reason": "共涉「AI素养与伦理」"
+        "same_journal": true,
+        "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
       },
       {
-        "source": "doi-10-15941-j-cnki-issn1001-0424-2026-11-009",
-        "target": "doi-10-1002-asi-70124",
-        "score": 3.97,
-        "relation_type": "bilingual_bridge",
-        "is_bilingual_bridge": true,
+        "source": "doi-10-1007-s11192-026-05644-8",
+        "target": "doi-10-1007-s11192-026-05698-8",
+        "score": 4.11,
+        "relation_type": "concept_cluster",
+        "is_bilingual_bridge": false,
         "shared_concepts": [
-          "llm-genai",
-          "ai-literacy"
+          "scientometrics-eval"
         ],
-        "shared_methods": [],
+        "shared_methods": [
+          "method-bibliometrics"
+        ],
         "same_topic": true,
-        "same_journal": false,
-        "reason": "共涉「AI素养与伦理」"
+        "same_journal": true,
+        "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
       },
       {
         "source": "p-e0b81c",
         "target": "doi-10-1162-qss-a-506",
-        "score": 3.82,
+        "score": 3.96,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -989,73 +1137,24 @@
         "reason": "共涉「引文语境语义」 · 同用「LLM/NLP语义标注与主题建模」"
       },
       {
-        "source": "doi-10-1007-s11192-026-05667-1",
-        "target": "p-e0b81c",
-        "score": 3.73,
+        "source": "doi-10-11645-20-1-883",
+        "target": "doi-10-15941-j-cnki-issn1001-0424-2026-11-009",
+        "score": 3.95,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
-          "scientometrics-eval"
+          "llm-genai",
+          "ai-literacy"
         ],
-        "shared_methods": [
-          "method-bibliometrics"
-        ],
+        "shared_methods": [],
         "same_topic": true,
         "same_journal": false,
-        "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
-      },
-      {
-        "source": "doi-10-1007-s11192-026-05698-8",
-        "target": "p-e0b81c",
-        "score": 3.73,
-        "relation_type": "bilingual_bridge",
-        "is_bilingual_bridge": true,
-        "shared_concepts": [
-          "scientometrics-eval"
-        ],
-        "shared_methods": [
-          "method-bibliometrics"
-        ],
-        "same_topic": true,
-        "same_journal": false,
-        "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
-      },
-      {
-        "source": "doi-10-16603-j-issn1002-1027-2026-06-004",
-        "target": "doi-10-1177-01655515261496509",
-        "score": 3.73,
-        "relation_type": "bilingual_bridge",
-        "is_bilingual_bridge": true,
-        "shared_concepts": [
-          "library-transform"
-        ],
-        "shared_methods": [
-          "method-review-framework"
-        ],
-        "same_topic": true,
-        "same_journal": false,
-        "reason": "共涉「图书馆服务转型」 · 同用「系统综述 / 案例与框架建构」"
-      },
-      {
-        "source": "doi-10-1007-s11192-026-05667-1",
-        "target": "doi-10-1007-s11192-026-05732-9",
-        "score": 3.58,
-        "relation_type": "concept_cluster",
-        "is_bilingual_bridge": false,
-        "shared_concepts": [
-          "scientometrics-eval"
-        ],
-        "shared_methods": [
-          "method-bibliometrics"
-        ],
-        "same_topic": false,
-        "same_journal": true,
-        "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
+        "reason": "共涉「AI素养与伦理」"
       },
       {
         "source": "doi-10-1108-jd-03-2026-0132",
         "target": "p-bbirrn",
-        "score": 3.49,
+        "score": 3.62,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -1071,7 +1170,7 @@
       {
         "source": "p-bbirrn",
         "target": "doi-10-1177-01655515261496509",
-        "score": 3.49,
+        "score": 3.62,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -1085,9 +1184,25 @@
         "reason": "共涉「AI治理与风险」 · 同用「系统综述 / 案例与框架建构」"
       },
       {
+        "source": "doi-10-1007-s11192-026-05644-8",
+        "target": "doi-10-1007-s11192-026-05732-9",
+        "score": 3.61,
+        "relation_type": "concept_cluster",
+        "is_bilingual_bridge": false,
+        "shared_concepts": [
+          "scientometrics-eval"
+        ],
+        "shared_methods": [
+          "method-bibliometrics"
+        ],
+        "same_topic": false,
+        "same_journal": true,
+        "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
+      },
+      {
         "source": "p-tbkrx2",
         "target": "p-5yen64",
-        "score": 3.3,
+        "score": 3.43,
         "relation_type": "concept_cluster",
         "is_bilingual_bridge": false,
         "shared_concepts": [
@@ -1099,43 +1214,43 @@
         "reason": "共涉「跨学科知识融合」"
       },
       {
+        "source": "doi-10-47989-ir31263101",
+        "target": "doi-10-13663-j-cnki-lj-2026-11-006",
+        "score": 3.26,
+        "relation_type": "bilingual_bridge",
+        "is_bilingual_bridge": true,
+        "shared_concepts": [
+          "library-transform"
+        ],
+        "shared_methods": [
+          "method-review-framework"
+        ],
+        "same_topic": false,
+        "same_journal": false,
+        "reason": "共涉「图书馆服务转型」 · 同用「系统综述 / 案例与框架建构」"
+      },
+      {
+        "source": "doi-10-1007-s11192-026-05644-8",
+        "target": "doi-10-13663-j-cnki-lj-2026-11-006",
+        "score": 3.26,
+        "relation_type": "bilingual_bridge",
+        "is_bilingual_bridge": true,
+        "shared_concepts": [
+          "scientometrics-eval"
+        ],
+        "shared_methods": [
+          "method-review-framework"
+        ],
+        "same_topic": false,
+        "same_journal": false,
+        "reason": "共涉「科学计量评估」 · 同用「系统综述 / 案例与框架建构」"
+      },
+      {
         "source": "doi-10-13663-j-cnki-lj-2026-11-006",
         "target": "doi-10-1108-jd-03-2026-0132",
-        "score": 3.23,
+        "score": 3.26,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
-        "shared_concepts": [
-          "library-transform"
-        ],
-        "shared_methods": [
-          "method-review-framework"
-        ],
-        "same_topic": false,
-        "same_journal": false,
-        "reason": "共涉「图书馆服务转型」 · 同用「系统综述 / 案例与框架建构」"
-      },
-      {
-        "source": "doi-10-13663-j-cnki-lj-2026-11-006",
-        "target": "doi-10-1177-01655515261496509",
-        "score": 3.23,
-        "relation_type": "bilingual_bridge",
-        "is_bilingual_bridge": true,
-        "shared_concepts": [
-          "library-transform"
-        ],
-        "shared_methods": [
-          "method-review-framework"
-        ],
-        "same_topic": false,
-        "same_journal": false,
-        "reason": "共涉「图书馆服务转型」 · 同用「系统综述 / 案例与框架建构」"
-      },
-      {
-        "source": "doi-10-16603-j-issn1002-1027-2026-06-004",
-        "target": "doi-10-13663-j-cnki-lj-2026-11-006",
-        "score": 3.23,
-        "relation_type": "concept_cluster",
-        "is_bilingual_bridge": false,
         "shared_concepts": [
           "library-transform"
         ],
@@ -1149,7 +1264,7 @@
       {
         "source": "p-tbkrx2",
         "target": "doi-10-1002-asi-70124",
-        "score": 2.95,
+        "score": 3.08,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -1159,6 +1274,48 @@
         "same_topic": false,
         "same_journal": false,
         "reason": "共涉「AI4Science」"
+      },
+      {
+        "source": "p-4ugomp",
+        "target": "doi-10-1007-s11192-026-05732-9",
+        "score": 3.02,
+        "relation_type": "bilingual_bridge",
+        "is_bilingual_bridge": true,
+        "shared_concepts": [
+          "open-infra-kg"
+        ],
+        "shared_methods": [],
+        "same_topic": true,
+        "same_journal": false,
+        "reason": "共涉「开放图谱设施」"
+      },
+      {
+        "source": "p-4ugomp",
+        "target": "doi-10-1007-s11192-026-05765-0",
+        "score": 3.02,
+        "relation_type": "bilingual_bridge",
+        "is_bilingual_bridge": true,
+        "shared_concepts": [
+          "open-infra-kg"
+        ],
+        "shared_methods": [],
+        "same_topic": true,
+        "same_journal": false,
+        "reason": "共涉「开放图谱设施」"
+      },
+      {
+        "source": "p-4ugomp",
+        "target": "doi-10-1162-qss-a-506",
+        "score": 3.02,
+        "relation_type": "bilingual_bridge",
+        "is_bilingual_bridge": true,
+        "shared_concepts": [
+          "open-infra-kg"
+        ],
+        "shared_methods": [],
+        "same_topic": true,
+        "same_journal": false,
+        "reason": "共涉「开放图谱设施」"
       },
       {
         "source": "p-i9lpcr",
@@ -1179,7 +1336,7 @@
       {
         "source": "p-5yen64",
         "target": "doi-10-1515-jdis-2026-0102",
-        "score": 8.2,
+        "score": 8.47,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -1197,7 +1354,7 @@
       {
         "source": "doi-10-1007-s11192-026-05667-1",
         "target": "p-2wg06h",
-        "score": 6.71,
+        "score": 6.87,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -1247,7 +1404,7 @@
       {
         "source": "doi-10-13366-j-dik-2026-05-006",
         "target": "doi-10-1108-jd-03-2026-0132",
-        "score": 4.92,
+        "score": 5.05,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -1264,7 +1421,7 @@
       {
         "source": "doi-10-1162-qss-a-506",
         "target": "p-5yen64",
-        "score": 4.75,
+        "score": 4.89,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -1279,9 +1436,26 @@
         "reason": "共涉「引文语境语义」 · 同用「LLM/NLP语义标注与主题建模」"
       },
       {
-        "source": "doi-10-1108-jd-03-2026-0132",
+        "source": "doi-10-1007-s11192-026-05644-8",
+        "target": "p-e0b81c",
+        "score": 4.86,
+        "relation_type": "bilingual_bridge",
+        "is_bilingual_bridge": true,
+        "shared_concepts": [
+          "scientometrics-eval"
+        ],
+        "shared_methods": [
+          "method-bibliometrics",
+          "method-review-framework"
+        ],
+        "same_topic": true,
+        "same_journal": false,
+        "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
+      },
+      {
+        "source": "doi-10-47989-ir31263101",
         "target": "p-efpzl3",
-        "score": 4.67,
+        "score": 4.69,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -1296,9 +1470,41 @@
         "reason": "共涉「图书馆服务转型」 · 同用「系统综述 / 案例与框架建构」"
       },
       {
+        "source": "doi-10-1108-jd-03-2026-0132",
+        "target": "p-efpzl3",
+        "score": 4.69,
+        "relation_type": "bilingual_bridge",
+        "is_bilingual_bridge": true,
+        "shared_concepts": [
+          "llm-genai",
+          "library-transform"
+        ],
+        "shared_methods": [
+          "method-review-framework"
+        ],
+        "same_topic": true,
+        "same_journal": false,
+        "reason": "共涉「图书馆服务转型」 · 同用「系统综述 / 案例与框架建构」"
+      },
+      {
+        "source": "doi-10-47989-ir31263101",
+        "target": "doi-10-15941-j-cnki-issn1001-0424-20261222-001",
+        "score": 4.68,
+        "relation_type": "bilingual_bridge",
+        "is_bilingual_bridge": true,
+        "shared_concepts": [
+          "library-transform",
+          "ai-literacy"
+        ],
+        "shared_methods": [],
+        "same_topic": false,
+        "same_journal": false,
+        "reason": "共涉「图书馆服务转型」「AI素养与伦理」"
+      },
+      {
         "source": "p-e0b81c",
         "target": "doi-10-1515-jdis-2026-0102",
-        "score": 4.32,
+        "score": 4.46,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
@@ -1312,77 +1518,417 @@
         "reason": "共涉「引文语境语义」 · 同用「LLM/NLP语义标注与主题建模」"
       },
       {
-        "source": "doi-10-15941-j-cnki-issn1001-0424-2026-11-009",
-        "target": "doi-10-5860-crl-87-6-750",
-        "score": 4.14,
-        "relation_type": "bilingual_bridge",
-        "is_bilingual_bridge": true,
-        "shared_concepts": [
-          "ai-literacy"
-        ],
-        "shared_methods": [
-          "method-survey-sem"
-        ],
-        "same_topic": true,
-        "same_journal": false,
-        "reason": "共涉「AI素养与伦理」 · 同用「问卷实证 / SEM / KANO-QFD」"
-      },
-      {
-        "source": "doi-10-13366-j-dik-2026-05-006",
-        "target": "doi-10-1177-01655515261496509",
-        "score": 3.99,
-        "relation_type": "bilingual_bridge",
-        "is_bilingual_bridge": true,
-        "shared_concepts": [
-          "ai-governance"
-        ],
-        "shared_methods": [
-          "method-review-framework"
-        ],
-        "same_topic": true,
-        "same_journal": false,
-        "reason": "共涉「AI治理与风险」 · 同用「系统综述 / 案例与框架建构」"
-      },
-      {
-        "source": "doi-10-1108-jd-05-2026-0311",
-        "target": "p-bbirrn",
-        "score": 3.99,
-        "relation_type": "bilingual_bridge",
-        "is_bilingual_bridge": true,
-        "shared_concepts": [
-          "ai-governance"
-        ],
-        "shared_methods": [
-          "method-review-framework"
-        ],
-        "same_topic": true,
-        "same_journal": false,
-        "reason": "共涉「AI治理与风险」 · 同用「系统综述 / 案例与框架建构」"
-      },
-      {
-        "source": "doi-10-11645-20-1-883",
-        "target": "doi-10-15941-j-cnki-issn1001-0424-2026-11-009",
-        "score": 3.97,
+        "source": "doi-10-1007-s11192-026-05644-8",
+        "target": "p-2wg06h",
+        "score": 4.19,
         "relation_type": "bilingual_bridge",
         "is_bilingual_bridge": true,
         "shared_concepts": [
           "llm-genai",
-          "ai-literacy"
+          "scientometrics-eval"
         ],
-        "shared_methods": [],
-        "same_topic": true,
+        "shared_methods": [
+          "method-bibliometrics"
+        ],
+        "same_topic": false,
         "same_journal": false,
-        "reason": "共涉「AI素养与伦理」"
+        "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
       }
     ],
     "stats": {
-      "edge_count": 48,
-      "bilingual_bridge_count": 57,
+      "edge_count": 57,
+      "bilingual_bridge_count": 73,
       "active_concepts": 11,
       "active_methods": 6
     }
   },
   "papers": [
+    {
+      "id": "doi-10-13366-j-dik-2026-05-153",
+      "source_track": "cssci",
+      "digest_date": "2027-01-01",
+      "publication_date": "2026-10-29",
+      "topic_bucket": "专题C｜AI素养与信息行为",
+      "title": "网络App未成年人模式：现状、问题及优化建议",
+      "zh_title": "网络App未成年人模式：现状、问题及优化建议",
+      "authors": [
+        "赵珞琳",
+        "叶可",
+        "成海涛"
+      ],
+      "institutions": [
+        "华中农业大学文法学院",
+        "上海大学新闻传播学院"
+      ],
+      "journal": "图书情报知识",
+      "journal_tier": "CSSCI 来源期刊",
+      "status": "印刷版",
+      "keywords": [
+        "未成年人模式",
+        "防沉迷机制",
+        "适龄内容推荐",
+        "网络沉迷",
+        "互联网治理"
+      ],
+      "openalex_id": "",
+      "doi": "10.13366/j.dik.2026.05.153",
+      "cnki_url": "https://kns.cnki.net/kcms2/article/abstract?v=lyvrccA_MeVMCYPpQwAlXC0cKhvKXS6jS3gOxETiqk3FBj18f2Se0SwkzSyg1XEovI66Kv6JOQMqNecfyEdkEPowxeyVP9GqZuHiNjaXrc7EWdgrBseFOB19KeLyQFJ2XNDoWs88NHaRaQWkGQC-bNILFmG4k74XByjk6sAkNLxeoEe1ny58Dw==",
+      "one_sentence_tldr": "研究构建“防沉迷机制×适龄内容推荐”双维度评价指标，通过App漫游法实测7个典型网络App，揭示消极认证、防绕过漏洞及分龄推荐与信息茧房等问题。",
+      "highlights": [
+        {
+          "label": "双维度评价指标体系",
+          "detail": "依据相关文献与政策法规，从“防沉迷机制”与“适龄内容推荐机制”两个维度构建未成年人模式评估框架。"
+        },
+        {
+          "label": "App漫游法实测观察",
+          "detail": "采用App漫游法对多类型共7个典型网络App的未成年人模式进行系统性体验、观察与功能对比。"
+        },
+        {
+          "label": "两类机制突出漏洞",
+          "detail": "发现防沉迷侧存在消极认证、绕过漏洞与社交沉迷豁免等问题；内容侧存在更新缓慢、分龄缺位及算法强化信息茧房等问题。"
+        }
+      ],
+      "takeaway": "针对青少年数字素养与信息行为研究，可借鉴“政策法规文本梳理+App漫游法实测+双维指标清单”的评估路径，用于审视数字阅读产品或AI交互应用中的适龄保护与算法偏误。",
+      "abstract": "[目的/意义]未成年人模式是我国未成年人网络保护的关键技术支撑，分析揭示未成年人模式运行现状及现存的典型共性问题，有助于为提升网络沉迷防治实效提供参考。[研究设计/方法]基于现有相关文献及政策法规，构建了包括防沉迷机制与适龄内容推荐机制的未成年人模式双维度评价指标体系。采用App漫游法，对多类型共7个典型网络App的未成年人模式进行系统观察、体验与分析。[结论/发现]当前网络App中的未成年人模式在防沉迷机制层面存在消极认证、防绕过漏洞、网络社交沉迷“豁免”漏洞、监护人功能薄弱、单平台治理与全域管控脱节等问题；在适龄内容推荐机制层面存在内容池更新缓慢、分龄管理缺位、内容质量参差、算法推送强化信息茧房等问题。[创新/价值]针对当前未成年人模式凸显的问题提出可操作的优化建议，为提升未成年人网络保护效能提供了新的参考依据。",
+      "zh_abstract": "[目的/意义]未成年人模式是我国未成年人网络保护的关键技术支撑，分析揭示未成年人模式运行现状及现存的典型共性问题，有助于为提升网络沉迷防治实效提供参考。[研究设计/方法]基于现有相关文献及政策法规，构建了包括防沉迷机制与适龄内容推荐机制的未成年人模式双维度评价指标体系。采用App漫游法，对多类型共7个典型网络App的未成年人模式进行系统观察、体验与分析。[结论/发现]当前网络App中的未成年人模式在防沉迷机制层面存在消极认证、防绕过漏洞、网络社交沉迷“豁免”漏洞、监护人功能薄弱、单平台治理与全域管控脱节等问题；在适龄内容推荐机制层面存在内容池更新缓慢、分龄管理缺位、内容质量参差、算法推送强化信息茧房等问题。[创新/价值]针对当前未成年人模式凸显的问题提出可操作的优化建议，为提升未成年人网络保护效能提供了新的参考依据。",
+      "concepts": [],
+      "methods": [],
+      "related": []
+    },
+    {
+      "id": "p-4ugomp",
+      "source_track": "cssci",
+      "digest_date": "2027-01-01",
+      "publication_date": "2026-10-28",
+      "topic_bucket": "专题D｜开放科学与知识组织",
+      "title": "“知识—数据”协同驱动的医学视觉语义分割研究",
+      "zh_title": "“知识—数据”协同驱动的医学视觉语义分割研究",
+      "authors": [
+        "张保锐",
+        "牟冬梅",
+        "吴卓歆",
+        "郭启正",
+        "王萍",
+        "徐伟航"
+      ],
+      "institutions": [
+        "吉林大学公共卫生学院",
+        "吉林大学第一医院"
+      ],
+      "journal": "数据分析与知识发现",
+      "journal_tier": "CSSCI 来源期刊（网络首发）",
+      "status": "网络首发",
+      "keywords": [
+        "语义分割",
+        "“知识-数据”协同驱动",
+        "知识图谱",
+        "智能体"
+      ],
+      "openalex_id": "",
+      "doi": "",
+      "cnki_url": "https://kns.cnki.net/kcms2/article/abstract?v=lyvrccA_MeVWirDU6C6kWDcTXIt9Y1JDw9MKkw45ypQa80zVuLZhZEVrHaNhmegn8tFWC9MpWSkOlg3NfzgGk0Qothk0ig1LWuioBqFeC-zfyS3uigx5OV7xnOsUP3pdTz1UZ-Asj_SC6ZB0TEqY0GhozzwlesHjbJnoNsL-9WUyK1k2-ZLPPw==",
+      "one_sentence_tldr": "研究采用“执行—评估—优化”智能体框架构建医学知识图谱，并与深度双分辨率网络视觉特征建立细粒度关联，在EDD2020数据集上使mBIoU指标较最优基线提高8.21%。",
+      "highlights": [
+        {
+          "label": "智能体自动构建图谱",
+          "detail": "设计基于“执行—评估—优化”机制的智能体框架来构建医学领域知识图谱，为视觉识别提供结构化先验。"
+        },
+        {
+          "label": "知识与视觉细粒度融合",
+          "detail": "利用深度双分辨率网络提取多尺度视觉特征，并与医学知识图谱建立细粒度关联，改善复杂病理边缘分割精度。"
+        },
+        {
+          "label": "基线指标提升与局限",
+          "detail": "在EDD2020数据集上较现有最优模型将mBIoU提高8.21%，同时坦承跨医学影像场景的泛化性仍待进一步验证。"
+        }
+      ],
+      "takeaway": "图情领域开展“知识图谱+多模态资源组织”（如古籍图像、科学数据图表标注）研究时，可参考这种“智能体迭代建图谱+细粒度特征对齐”的跨模态融合思路。",
+      "abstract": "[目的]针对数据驱动方法缺乏领域知识指引导致形态复杂病理图像边缘分割不精细的问题，本文提出医学知识与视觉数据特征深度融合的医学视觉语义分割框架。[方法]设计基于“执行—评估—优化”机制的智能体框架构建医学知识图谱；利用深度双分辨率网络提取多尺度视觉数据特征；在知识图谱与视觉数据特征之间建立细粒度关联，进而构建视觉语义分割模型。[结果]基于EDD2020数据集的对比实验证明，所提方法较现有最优模型将mBIoU指标提高了8.21%，生成的分割区域在轮廓完整性方面表现更佳。[局限]仅在特定医学影像数据集上进行验证，模型在其他医学影像场景中的泛化能力仍需进一步测试。[结论]医学知识与视觉数据特征融合可有效增强模型对形态复杂的病理区域边缘识别能力，为提升医学视觉语义分割的精准度提供了新颖的解决思路。",
+      "zh_abstract": "[目的]针对数据驱动方法缺乏领域知识指引导致形态复杂病理图像边缘分割不精细的问题，本文提出医学知识与视觉数据特征深度融合的医学视觉语义分割框架。[方法]设计基于“执行—评估—优化”机制的智能体框架构建医学知识图谱；利用深度双分辨率网络提取多尺度视觉数据特征；在知识图谱与视觉数据特征之间建立细粒度关联，进而构建视觉语义分割模型。[结果]基于EDD2020数据集的对比实验证明，所提方法较现有最优模型将mBIoU指标提高了8.21%，生成的分割区域在轮廓完整性方面表现更佳。[局限]仅在特定医学影像数据集上进行验证，模型在其他医学影像场景中的泛化能力仍需进一步测试。[结论]医学知识与视觉数据特征融合可有效增强模型对形态复杂的病理区域边缘识别能力，为提升医学视觉语义分割的精准度提供了新颖的解决思路。",
+      "concepts": [
+        "open-infra-kg"
+      ],
+      "methods": [],
+      "related": [
+        {
+          "id": "doi-10-1007-s11192-026-05732-9",
+          "score": 3.02,
+          "relation_type": "bilingual_bridge",
+          "is_bilingual_bridge": true,
+          "shared_concepts": [
+            "open-infra-kg"
+          ],
+          "shared_methods": [],
+          "reason": "共涉「开放图谱设施」"
+        },
+        {
+          "id": "doi-10-1007-s11192-026-05765-0",
+          "score": 3.02,
+          "relation_type": "bilingual_bridge",
+          "is_bilingual_bridge": true,
+          "shared_concepts": [
+            "open-infra-kg"
+          ],
+          "shared_methods": [],
+          "reason": "共涉「开放图谱设施」"
+        },
+        {
+          "id": "doi-10-1162-qss-a-506",
+          "score": 3.02,
+          "relation_type": "bilingual_bridge",
+          "is_bilingual_bridge": true,
+          "shared_concepts": [
+            "open-infra-kg"
+          ],
+          "shared_methods": [],
+          "reason": "共涉「开放图谱设施」"
+        },
+        {
+          "id": "doi-10-1108-jd-05-2026-0311",
+          "score": 2.52,
+          "relation_type": "bilingual_bridge",
+          "is_bilingual_bridge": true,
+          "shared_concepts": [
+            "open-infra-kg"
+          ],
+          "shared_methods": [],
+          "reason": "共涉「开放图谱设施」"
+        }
+      ]
+    },
+    {
+      "id": "doi-10-47989-ir31263101",
+      "source_track": "overseas",
+      "digest_date": "2027-01-01",
+      "publication_date": "2026-05-15",
+      "topic_bucket": "专题A｜智能体与学科服务",
+      "title": "The use of generative AI tools for students’ research support within higher education institutions' libraries: a systematic literature review",
+      "zh_title": "高校图书馆中生成式AI工具用于学生科研支持的实践：一项系统文献综述",
+      "authors": [
+        "Mfowabo Maphosa",
+        "Cyril Tlomatsana"
+      ],
+      "institutions": [
+        "University of Pretoria"
+      ],
+      "journal": "Information Research",
+      "journal_tier": "Scopus Q1 / ESCI",
+      "status": "",
+      "keywords": [
+        "generative AI",
+        "academic libraries",
+        "student research support",
+        "ChatGPT",
+        "chatbots",
+        "reference services",
+        "information literacy",
+        "higher education"
+      ],
+      "openalex_id": "W7161244372",
+      "doi": "https://doi.org/10.47989/ir31263101",
+      "cnki_url": "",
+      "one_sentence_tldr": "研究依据PRISMA指南从WoS筛选71篇文献并用VOSviewer聚出三大研究脉络：GenAI重塑学生学习体验、高校图书馆角色演进，以及聊天机器人用于改进学生参考咨询服务。",
+      "highlights": [
+        {
+          "label": "PRISMA规范筛选71篇文献",
+          "detail": "遵循PRISMA系统综述流程，从Web of Science初检的256篇文献中筛选出71篇开展计量与主题分析。"
+        },
+        {
+          "label": "跨18个学科领域的三大聚类",
+          "detail": "VOSviewer关键词聚类揭示文献横跨18个研究领域，收敛为学生学习体验重塑、高校馆角色调适与聊天机器人参考咨询三极。"
+        },
+        {
+          "label": "科研支持向素养教育延伸",
+          "detail": "指出高校馆引入GenAI不仅服务于参考咨询与学生科研支持，还应进一步融入并拓展为系统化的信息素养项目。"
+        }
+      ],
+      "takeaway": "高校图书馆在规划面向本科生/研究生的AI科研支持服务时，可把“智能问答参考咨询”与“嵌入型AI信息素养教学”联动设计，避免技术工具与素养培训脱节。",
+      "abstract": "Introduction. The growth of the knowledge economy has led to the adoption of artificial intelligence (AI) tools in society, bringing opportunities and challenges in higher education. This study investigates the use of generative AI (genAI) tools for students’ research support within academic libraries and identifies emerging trends and research themes in the literature. Method. The PRISMA guidelines were applied to the Web of Science database to collect relevant publications: seventy-one publications were selected for analysis from 256 identified items. Analysis. We used VOSViewer software to analyse the seventy-one publications. The keyword analysis through VOSViewer allowed the identification of the research hotspots and the research focus areas. Results. The reviewed publications covered eighteen research areas, highlighting the interdisciplinary nature of generative AI. Three research clusters representing three research areas were identified using VOSViewer. First, generative AI is reshaping the learning experiences of students in higher education; secondly, the role of academic libraries is evolving to accommodate changes brought forth by such tools; and thirdly, ChatGPT and other chatbots are being used to improve reference services for students. Conclusion. This study highlights key trends, identifies research gaps, and suggests future directions for using generative AI tools within academic libraries to support students in their research activities, which could be extended into information literacy programmes.",
+      "zh_abstract": "【引言】知识经济的发展推动人工智能（AI）工具在社会各领域普及，为高等教育带来机遇与挑战。本研究考察高校图书馆利用生成式AI（genAI）工具支持学生科研的现状，并识别相关文献中的新兴趋势与研究主题。【方法】依据PRISMA指南从Web of Science数据库检索并筛选相关文献，从初检获得的256篇文献中最终纳入71篇进行分析。【分析】使用VOSviewer软件对这71篇文献开展关键词共现分析，以识别研究热点与聚焦领域。【结果】所综述文献涵盖18个研究领域，体现了生成式AI研究的跨学科特征。VOSviewer分析识别出三大研究聚类：第一，生成式AI正在重塑高等教育阶段学生的学习体验；第二，高校图书馆的角色正在随之演进以适应此类工具带来的变革；第三，ChatGPT及其他聊天机器人正被用于改进面向学生的参考咨询服务。【结论】本研究梳理了关键趋势、指出研究空白，并为高校图书馆运用生成式AI支持学生科研活动提出未来方向，相关经验亦可延伸至信息素养课程项目之中。",
+      "concepts": [
+        "llm-genai",
+        "library-transform",
+        "ai-literacy"
+      ],
+      "methods": [
+        "method-review-framework"
+      ],
+      "related": [
+        {
+          "id": "doi-10-11645-20-1-883",
+          "score": 6.46,
+          "relation_type": "concept_cluster",
+          "is_bilingual_bridge": false,
+          "shared_concepts": [
+            "llm-genai",
+            "library-transform",
+            "ai-literacy"
+          ],
+          "shared_methods": [],
+          "reason": "共涉「图书馆服务转型」「AI素养与伦理」"
+        },
+        {
+          "id": "doi-10-1108-jd-03-2026-0132",
+          "score": 6.39,
+          "relation_type": "concept_cluster",
+          "is_bilingual_bridge": false,
+          "shared_concepts": [
+            "llm-genai",
+            "library-transform"
+          ],
+          "shared_methods": [
+            "method-review-framework"
+          ],
+          "reason": "共涉「图书馆服务转型」 · 同用「系统综述 / 案例与框架建构」"
+        },
+        {
+          "id": "p-efpzl3",
+          "score": 4.69,
+          "relation_type": "bilingual_bridge",
+          "is_bilingual_bridge": true,
+          "shared_concepts": [
+            "llm-genai",
+            "library-transform"
+          ],
+          "shared_methods": [
+            "method-review-framework"
+          ],
+          "reason": "共涉「图书馆服务转型」 · 同用「系统综述 / 案例与框架建构」"
+        },
+        {
+          "id": "doi-10-15941-j-cnki-issn1001-0424-20261222-001",
+          "score": 4.68,
+          "relation_type": "bilingual_bridge",
+          "is_bilingual_bridge": true,
+          "shared_concepts": [
+            "library-transform",
+            "ai-literacy"
+          ],
+          "shared_methods": [],
+          "reason": "共涉「图书馆服务转型」「AI素养与伦理」"
+        }
+      ]
+    },
+    {
+      "id": "doi-10-1007-s11192-026-05644-8",
+      "source_track": "overseas",
+      "digest_date": "2027-01-01",
+      "publication_date": "2026-05-01",
+      "topic_bucket": "专题B｜学术评价与科研诚信",
+      "title": "Comparing LLM and expert assessments of journal quality",
+      "zh_title": "比较大语言模型与专家对期刊质量的评估",
+      "authors": [
+        "Mirka Saarela",
+        "Janne Pölönen",
+        "Anna-Kaarina Linna",
+        "Leena Wahlfors",
+        "António Correia",
+        "Tommi Kärkkäinen"
+      ],
+      "institutions": [
+        "University of Jyväskylä",
+        "Federation of Finnish Learned Societies"
+      ],
+      "journal": "Scientometrics",
+      "journal_tier": "WoS SSCI Q1",
+      "status": "",
+      "keywords": [
+        "large language models",
+        "journal rankings",
+        "expert opinion",
+        "research funding allocation",
+        "bibliometric indicators",
+        "citation metrics",
+        "disciplinary differences",
+        "prediction accuracy"
+      ],
+      "openalex_id": "W7160025126",
+      "doi": "https://doi.org/10.1007/s11192-026-05644-8",
+      "cnki_url": "",
+      "one_sentence_tldr": "研究以芬兰JuFo专家期刊分级为基准，在提供相同引文与元数据条件下对比LLM分级表现：LLM总体准确度较高且误差多在相邻等级，但显著倾向于低估人文社科领域的顶尖期刊。",
+      "highlights": [
+        {
+          "label": "同等信息条件对照实验",
+          "detail": "向LLM输入与芬兰JuFo评审专家相同的结构化引文指标、学科分类与出版商元数据，检验其复现专家期刊分级的效度。"
+        },
+        {
+          "label": "混淆矩阵定位偏差边界",
+          "detail": "通过混淆矩阵系统分析一致性与偏离案例，发现LLM总体吻合度较高，且预测误差主要集中在相邻等级之间。"
+        },
+        {
+          "label": "人文社科顶刊低估倾向",
+          "detail": "揭示LLM评价存在明显的学科差异——对社会科学与人文学科领域的最高等级期刊普遍出现低估，难以完全替代专家定性判断。"
+        }
+      ],
+      "takeaway": "在国内开展核心期刊评价或学科代表性期刊遴选辅助工具设计时，不能直接用LLM按统一引文阈值“一刀切”，必须对人文社科顶尖期刊设置专门的人工专家复核权重。",
+      "abstract": "Some performance-based research funding systems rely on expert-assigned journal rankings to allocate resources and guide research evaluation. In Finland, the JuFo system provides journal rankings, determined by experts who assess journals using available metadata, such as bibliometric indicators, alongside qualitative judgment. While prior work has explored machine learning approaches to approximate these rankings, the recent emergence of large language models (LLMs) offers new possibilities for automated, data-driven evaluation. In this study, we examine how well LLMs can replicate JuFo rankings when given the same structured information available to experts, including citation metrics, disciplinary assignments, and publisher metadata. We systematically compare LLM predictions to expert-assigned JuFo ranks using a confusion-matrix analysis to identify cases of alignment and deviation. Our research addresses two key questions: (1) how accurately LLMs estimate journal rankings, and (2) in which situations their predictions diverge from expert judgments and which factors explain these discrepancies. Our findings show that LLMs approximate expert-assigned rankings with high overall accuracy, with most errors occurring between adjacent levels. However, their performance varies systematically across disciplines, and they tend to under-predict top-tier journals, particularly in social sciences and humanities fields.",
+      "zh_abstract": "部分基于绩效的科研经费分配体系依赖专家评定的期刊分级来配置资源并引导科研评价。在芬兰，Publication Forum（JuFo）体系由学科专家结合文献计量指标等可用元数据与定性判断来确定期刊等级。尽管此前研究已尝试用机器学习方法拟合此类分级，大语言模型（LLM）的兴起为自动化、数据驱动的评价提供了新途径。本研究考察当向LLM提供与专家相同的结构化信息（包括引文指标、学科归属及出版商元数据）时，LLM复现JuFo分级的表现。作者采用混淆矩阵分析系统比较LLM预测结果与专家评定等级，识别二者一致与偏离的情形，重点回答两个问题：（1）LLM估计期刊分级的准确度如何；（2）在何种情境下预测会偏离专家判断、背后的解释因素是什么。研究发现，LLM总体上能以较高准确度近似专家分级，大多数误差发生在相邻等级之间；但模型表现存在系统性的学科差异，且倾向于低估顶尖期刊的等级，这一现象在社会科学与人文学科领域尤为明显。",
+      "concepts": [
+        "llm-genai",
+        "scientometrics-eval"
+      ],
+      "methods": [
+        "method-bibliometrics",
+        "method-review-framework"
+      ],
+      "related": [
+        {
+          "id": "doi-10-1007-s11192-026-05667-1",
+          "score": 5.04,
+          "relation_type": "concept_cluster",
+          "is_bilingual_bridge": false,
+          "shared_concepts": [
+            "llm-genai",
+            "scientometrics-eval"
+          ],
+          "shared_methods": [
+            "method-bibliometrics"
+          ],
+          "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
+        },
+        {
+          "id": "p-e0b81c",
+          "score": 4.86,
+          "relation_type": "bilingual_bridge",
+          "is_bilingual_bridge": true,
+          "shared_concepts": [
+            "scientometrics-eval"
+          ],
+          "shared_methods": [
+            "method-bibliometrics",
+            "method-review-framework"
+          ],
+          "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
+        },
+        {
+          "id": "p-2wg06h",
+          "score": 4.19,
+          "relation_type": "bilingual_bridge",
+          "is_bilingual_bridge": true,
+          "shared_concepts": [
+            "llm-genai",
+            "scientometrics-eval"
+          ],
+          "shared_methods": [
+            "method-bibliometrics"
+          ],
+          "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
+        },
+        {
+          "id": "doi-10-1007-s11192-026-05698-8",
+          "score": 4.11,
+          "relation_type": "concept_cluster",
+          "is_bilingual_bridge": false,
+          "shared_concepts": [
+            "scientometrics-eval"
+          ],
+          "shared_methods": [
+            "method-bibliometrics"
+          ],
+          "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
+        }
+      ]
+    },
     {
       "id": "p-i9lpcr",
       "source_track": "cssci",
@@ -1562,7 +2108,7 @@
       "related": [
         {
           "id": "p-2wg06h",
-          "score": 6.71,
+          "score": 6.87,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -1576,8 +2122,22 @@
           "reason": "共涉「智能体协同」「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
         },
         {
+          "id": "doi-10-1007-s11192-026-05644-8",
+          "score": 5.04,
+          "relation_type": "concept_cluster",
+          "is_bilingual_bridge": false,
+          "shared_concepts": [
+            "llm-genai",
+            "scientometrics-eval"
+          ],
+          "shared_methods": [
+            "method-bibliometrics"
+          ],
+          "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
+        },
+        {
           "id": "doi-10-1007-s11192-026-05698-8",
-          "score": 4.08,
+          "score": 4.11,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -1590,22 +2150,9 @@
         },
         {
           "id": "p-e0b81c",
-          "score": 3.73,
+          "score": 3.76,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
-          "shared_concepts": [
-            "scientometrics-eval"
-          ],
-          "shared_methods": [
-            "method-bibliometrics"
-          ],
-          "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
-        },
-        {
-          "id": "doi-10-1108-jd-05-2026-0255",
-          "score": 3.73,
-          "relation_type": "concept_cluster",
-          "is_bilingual_bridge": false,
           "shared_concepts": [
             "scientometrics-eval"
           ],
@@ -1674,6 +2221,19 @@
       "methods": [],
       "related": [
         {
+          "id": "doi-10-47989-ir31263101",
+          "score": 6.46,
+          "relation_type": "concept_cluster",
+          "is_bilingual_bridge": false,
+          "shared_concepts": [
+            "llm-genai",
+            "library-transform",
+            "ai-literacy"
+          ],
+          "shared_methods": [],
+          "reason": "共涉「图书馆服务转型」「AI素养与伦理」"
+        },
+        {
           "id": "doi-10-15941-j-cnki-issn1001-0424-20261222-001",
           "score": 5.18,
           "relation_type": "bilingual_bridge",
@@ -1699,21 +2259,9 @@
         },
         {
           "id": "doi-10-15941-j-cnki-issn1001-0424-2026-11-009",
-          "score": 3.97,
+          "score": 3.95,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
-          "shared_concepts": [
-            "llm-genai",
-            "ai-literacy"
-          ],
-          "shared_methods": [],
-          "reason": "共涉「AI素养与伦理」"
-        },
-        {
-          "id": "doi-10-1002-asi-70124",
-          "score": 3.97,
-          "relation_type": "concept_cluster",
-          "is_bilingual_bridge": false,
           "shared_concepts": [
             "llm-genai",
             "ai-literacy"
@@ -1785,7 +2333,7 @@
       "related": [
         {
           "id": "p-efpzl3",
-          "score": 6.28,
+          "score": 6.44,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -1799,7 +2347,7 @@
         },
         {
           "id": "p-tbkrx2",
-          "score": 4.55,
+          "score": 4.68,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -1812,7 +2360,7 @@
         },
         {
           "id": "doi-10-13366-j-dik-2026-05-006",
-          "score": 4.14,
+          "score": 4.27,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -1824,8 +2372,8 @@
           "reason": "共涉「智能体协同」 · 同用「系统综述 / 案例与框架建构」"
         },
         {
-          "id": "doi-10-1108-jd-03-2026-0132",
-          "score": 3.73,
+          "id": "doi-10-47989-ir31263101",
+          "score": 3.76,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -1896,7 +2444,7 @@
       "related": [
         {
           "id": "doi-10-1108-jd-05-2026-0311",
-          "score": 4.32,
+          "score": 4.46,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -1909,7 +2457,7 @@
         },
         {
           "id": "doi-10-1108-jd-05-2026-0255",
-          "score": 4.32,
+          "score": 4.46,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -1922,7 +2470,7 @@
         },
         {
           "id": "doi-10-1002-asi-70124",
-          "score": 4,
+          "score": 4.14,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -1933,7 +2481,7 @@
           "reason": "共涉「学术诚信核验」"
         },
         {
-          "id": "doi-10-1515-jdis-2026-0102",
+          "id": "doi-10-1007-s11192-026-05644-8",
           "score": 2.28,
           "relation_type": "context_link",
           "is_bilingual_bridge": false,
@@ -1999,7 +2547,20 @@
       "related": [
         {
           "id": "doi-10-1007-s11192-026-05765-0",
-          "score": 4.43,
+          "score": 4.46,
+          "relation_type": "concept_cluster",
+          "is_bilingual_bridge": false,
+          "shared_concepts": [
+            "scientometrics-eval"
+          ],
+          "shared_methods": [
+            "method-bibliometrics"
+          ],
+          "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
+        },
+        {
+          "id": "doi-10-1007-s11192-026-05644-8",
+          "score": 4.11,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -2012,7 +2573,7 @@
         },
         {
           "id": "doi-10-1007-s11192-026-05667-1",
-          "score": 4.08,
+          "score": 4.11,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -2025,22 +2586,9 @@
         },
         {
           "id": "p-e0b81c",
-          "score": 3.73,
+          "score": 3.76,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
-          "shared_concepts": [
-            "scientometrics-eval"
-          ],
-          "shared_methods": [
-            "method-bibliometrics"
-          ],
-          "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
-        },
-        {
-          "id": "doi-10-1108-jd-05-2026-0255",
-          "score": 3.73,
-          "relation_type": "concept_cluster",
-          "is_bilingual_bridge": false,
           "shared_concepts": [
             "scientometrics-eval"
           ],
@@ -2115,7 +2663,7 @@
       "related": [
         {
           "id": "p-efpzl3",
-          "score": 6.17,
+          "score": 6.31,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -2130,7 +2678,7 @@
         },
         {
           "id": "p-2wg06h",
-          "score": 5.07,
+          "score": 5.21,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -2144,7 +2692,7 @@
         },
         {
           "id": "doi-10-1108-jd-03-2026-0132",
-          "score": 4.92,
+          "score": 5.05,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -2158,7 +2706,7 @@
         },
         {
           "id": "doi-10-16603-j-issn1002-1027-2026-06-004",
-          "score": 4.14,
+          "score": 4.27,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -2225,8 +2773,34 @@
       ],
       "related": [
         {
+          "id": "doi-10-47989-ir31263101",
+          "score": 3.26,
+          "relation_type": "bilingual_bridge",
+          "is_bilingual_bridge": true,
+          "shared_concepts": [
+            "library-transform"
+          ],
+          "shared_methods": [
+            "method-review-framework"
+          ],
+          "reason": "共涉「图书馆服务转型」 · 同用「系统综述 / 案例与框架建构」"
+        },
+        {
+          "id": "doi-10-1007-s11192-026-05644-8",
+          "score": 3.26,
+          "relation_type": "bilingual_bridge",
+          "is_bilingual_bridge": true,
+          "shared_concepts": [
+            "scientometrics-eval"
+          ],
+          "shared_methods": [
+            "method-review-framework"
+          ],
+          "reason": "共涉「科学计量评估」 · 同用「系统综述 / 案例与框架建构」"
+        },
+        {
           "id": "doi-10-1108-jd-03-2026-0132",
-          "score": 3.23,
+          "score": 3.26,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -2239,7 +2813,7 @@
         },
         {
           "id": "doi-10-1177-01655515261496509",
-          "score": 3.23,
+          "score": 3.26,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -2249,32 +2823,6 @@
             "method-review-framework"
           ],
           "reason": "共涉「图书馆服务转型」 · 同用「系统综述 / 案例与框架建构」"
-        },
-        {
-          "id": "doi-10-16603-j-issn1002-1027-2026-06-004",
-          "score": 3.23,
-          "relation_type": "concept_cluster",
-          "is_bilingual_bridge": false,
-          "shared_concepts": [
-            "library-transform"
-          ],
-          "shared_methods": [
-            "method-review-framework"
-          ],
-          "reason": "共涉「图书馆服务转型」 · 同用「系统综述 / 案例与框架建构」"
-        },
-        {
-          "id": "p-e0b81c",
-          "score": 3.23,
-          "relation_type": "concept_cluster",
-          "is_bilingual_bridge": false,
-          "shared_concepts": [
-            "scientometrics-eval"
-          ],
-          "shared_methods": [
-            "method-review-framework"
-          ],
-          "reason": "共涉「科学计量评估」 · 同用「系统综述 / 案例与框架建构」"
         }
       ]
     },
@@ -2360,8 +2908,8 @@
           "reason": "共涉「开放图谱设施」「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
         },
         {
-          "id": "doi-10-1007-s11192-026-05667-1",
-          "score": 3.58,
+          "id": "doi-10-1007-s11192-026-05644-8",
+          "score": 3.61,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -2373,8 +2921,8 @@
           "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
         },
         {
-          "id": "doi-10-1007-s11192-026-05698-8",
-          "score": 3.58,
+          "id": "doi-10-1007-s11192-026-05667-1",
+          "score": 3.61,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -2445,7 +2993,7 @@
       "related": [
         {
           "id": "doi-10-1108-jd-05-2026-0255",
-          "score": 7.21,
+          "score": 7.33,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -2459,7 +3007,7 @@
         },
         {
           "id": "doi-10-1002-asi-70124",
-          "score": 5.11,
+          "score": 5.38,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -2471,7 +3019,7 @@
         },
         {
           "id": "doi-10-1002-asi-70104",
-          "score": 4.32,
+          "score": 4.46,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -2484,7 +3032,7 @@
         },
         {
           "id": "p-bbirrn",
-          "score": 3.99,
+          "score": 4.12,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -2557,8 +3105,22 @@
       ],
       "related": [
         {
+          "id": "doi-10-1007-s11192-026-05644-8",
+          "score": 4.86,
+          "relation_type": "bilingual_bridge",
+          "is_bilingual_bridge": true,
+          "shared_concepts": [
+            "scientometrics-eval"
+          ],
+          "shared_methods": [
+            "method-bibliometrics",
+            "method-review-framework"
+          ],
+          "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
+        },
+        {
           "id": "p-2wg06h",
-          "score": 4.68,
+          "score": 4.71,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -2572,7 +3134,7 @@
         },
         {
           "id": "doi-10-1515-jdis-2026-0102",
-          "score": 4.32,
+          "score": 4.46,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -2585,22 +3147,9 @@
         },
         {
           "id": "p-5yen64",
-          "score": 4.32,
+          "score": 4.46,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
-          "shared_concepts": [
-            "citation-semantics"
-          ],
-          "shared_methods": [
-            "method-llm-nlp"
-          ],
-          "reason": "共涉「引文语境语义」 · 同用「LLM/NLP语义标注与主题建模」"
-        },
-        {
-          "id": "doi-10-1162-qss-a-506",
-          "score": 3.82,
-          "relation_type": "bilingual_bridge",
-          "is_bilingual_bridge": true,
           "shared_concepts": [
             "citation-semantics"
           ],
@@ -2670,7 +3219,7 @@
       "related": [
         {
           "id": "doi-10-15941-j-cnki-issn1001-0424-20261222-001",
-          "score": 4.49,
+          "score": 4.47,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -2683,7 +3232,7 @@
         },
         {
           "id": "doi-10-5860-crl-87-6-750",
-          "score": 4.14,
+          "score": 4.12,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -2696,7 +3245,7 @@
         },
         {
           "id": "doi-10-11645-20-1-883",
-          "score": 3.97,
+          "score": 3.95,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -2708,7 +3257,7 @@
         },
         {
           "id": "doi-10-1002-asi-70124",
-          "score": 3.97,
+          "score": 3.95,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -2776,7 +3325,7 @@
       "related": [
         {
           "id": "doi-10-1177-01655515261496509",
-          "score": 6.97,
+          "score": 7.13,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -2789,8 +3338,22 @@
           "reason": "共涉「图书馆服务转型」「AI治理与风险」 · 同用「系统综述 / 案例与框架建构」"
         },
         {
+          "id": "doi-10-47989-ir31263101",
+          "score": 6.39,
+          "relation_type": "concept_cluster",
+          "is_bilingual_bridge": false,
+          "shared_concepts": [
+            "llm-genai",
+            "library-transform"
+          ],
+          "shared_methods": [
+            "method-review-framework"
+          ],
+          "reason": "共涉「图书馆服务转型」 · 同用「系统综述 / 案例与框架建构」"
+        },
+        {
           "id": "doi-10-13366-j-dik-2026-05-006",
-          "score": 4.92,
+          "score": 5.05,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -2804,7 +3367,7 @@
         },
         {
           "id": "p-efpzl3",
-          "score": 4.67,
+          "score": 4.69,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -2815,18 +3378,6 @@
             "method-review-framework"
           ],
           "reason": "共涉「图书馆服务转型」 · 同用「系统综述 / 案例与框架建构」"
-        },
-        {
-          "id": "doi-10-11645-20-1-883",
-          "score": 3.92,
-          "relation_type": "concept_cluster",
-          "is_bilingual_bridge": false,
-          "shared_concepts": [
-            "llm-genai",
-            "library-transform"
-          ],
-          "shared_methods": [],
-          "reason": "共涉「图书馆服务转型」"
         }
       ]
     },
@@ -2915,7 +3466,7 @@
         },
         {
           "id": "doi-10-1007-s11192-026-05698-8",
-          "score": 4.43,
+          "score": 4.46,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -2927,8 +3478,8 @@
           "reason": "共涉「科学计量评估」 · 同用「文献计量 / 图谱 / 跨库消歧」"
         },
         {
-          "id": "doi-10-1007-s11192-026-05667-1",
-          "score": 3.58,
+          "id": "doi-10-1007-s11192-026-05644-8",
+          "score": 3.61,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -3002,7 +3553,7 @@
       "related": [
         {
           "id": "doi-10-16603-j-issn1002-1027-2026-06-004",
-          "score": 4.55,
+          "score": 4.68,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -3015,7 +3566,7 @@
         },
         {
           "id": "p-5yen64",
-          "score": 3.3,
+          "score": 3.43,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -3026,7 +3577,7 @@
         },
         {
           "id": "doi-10-1002-asi-70124",
-          "score": 2.95,
+          "score": 3.08,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -3037,7 +3588,7 @@
         },
         {
           "id": "doi-10-1515-jdis-2026-0102",
-          "score": 2.95,
+          "score": 3.08,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -3105,7 +3656,7 @@
       "related": [
         {
           "id": "doi-10-1108-jd-05-2026-0311",
-          "score": 3.99,
+          "score": 4.12,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -3118,7 +3669,7 @@
         },
         {
           "id": "doi-10-1108-jd-03-2026-0132",
-          "score": 3.49,
+          "score": 3.62,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -3131,7 +3682,7 @@
         },
         {
           "id": "doi-10-1177-01655515261496509",
-          "score": 3.49,
+          "score": 3.62,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -3144,7 +3695,7 @@
         },
         {
           "id": "doi-10-13366-j-dik-2026-05-006",
-          "score": 3.49,
+          "score": 3.62,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -3223,7 +3774,7 @@
       "related": [
         {
           "id": "doi-10-1108-jd-05-2026-0311",
-          "score": 5.11,
+          "score": 5.38,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -3234,8 +3785,20 @@
           "reason": "共涉「学术诚信核验」「AI治理与风险」"
         },
         {
+          "id": "doi-10-47989-ir31263101",
+          "score": 4.3,
+          "relation_type": "concept_cluster",
+          "is_bilingual_bridge": false,
+          "shared_concepts": [
+            "llm-genai",
+            "ai-literacy"
+          ],
+          "shared_methods": [],
+          "reason": "共涉「AI素养与伦理」"
+        },
+        {
           "id": "doi-10-1002-asi-70104",
-          "score": 4,
+          "score": 4.14,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -3247,21 +3810,9 @@
         },
         {
           "id": "doi-10-15941-j-cnki-issn1001-0424-2026-11-009",
-          "score": 3.97,
+          "score": 3.95,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
-          "shared_concepts": [
-            "llm-genai",
-            "ai-literacy"
-          ],
-          "shared_methods": [],
-          "reason": "共涉「AI素养与伦理」"
-        },
-        {
-          "id": "doi-10-11645-20-1-883",
-          "score": 3.97,
-          "relation_type": "concept_cluster",
-          "is_bilingual_bridge": false,
           "shared_concepts": [
             "llm-genai",
             "ai-literacy"
@@ -3329,7 +3880,7 @@
       "related": [
         {
           "id": "doi-10-1515-jdis-2026-0102",
-          "score": 5.6,
+          "score": 5.74,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -3343,7 +3894,7 @@
         },
         {
           "id": "p-5yen64",
-          "score": 4.75,
+          "score": 4.89,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -3357,7 +3908,7 @@
         },
         {
           "id": "p-e0b81c",
-          "score": 3.82,
+          "score": 3.96,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -3369,10 +3920,10 @@
           "reason": "共涉「引文语境语义」 · 同用「LLM/NLP语义标注与主题建模」"
         },
         {
-          "id": "doi-10-1007-s11192-026-05732-9",
-          "score": 3.04,
-          "relation_type": "concept_cluster",
-          "is_bilingual_bridge": false,
+          "id": "p-4ugomp",
+          "score": 3.02,
+          "relation_type": "bilingual_bridge",
+          "is_bilingual_bridge": true,
           "shared_concepts": [
             "open-infra-kg"
           ],
@@ -3440,7 +3991,7 @@
       "related": [
         {
           "id": "doi-10-1007-s11192-026-05667-1",
-          "score": 6.71,
+          "score": 6.87,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -3455,7 +4006,7 @@
         },
         {
           "id": "doi-10-13366-j-dik-2026-05-006",
-          "score": 5.07,
+          "score": 5.21,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -3469,7 +4020,7 @@
         },
         {
           "id": "p-efpzl3",
-          "score": 5.07,
+          "score": 5.21,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -3483,7 +4034,7 @@
         },
         {
           "id": "p-e0b81c",
-          "score": 4.68,
+          "score": 4.71,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -3577,8 +4128,20 @@
           "reason": "共涉「图书馆服务转型」「AI素养与伦理」"
         },
         {
+          "id": "doi-10-47989-ir31263101",
+          "score": 4.68,
+          "relation_type": "bilingual_bridge",
+          "is_bilingual_bridge": true,
+          "shared_concepts": [
+            "library-transform",
+            "ai-literacy"
+          ],
+          "shared_methods": [],
+          "reason": "共涉「图书馆服务转型」「AI素养与伦理」"
+        },
+        {
           "id": "doi-10-15941-j-cnki-issn1001-0424-2026-11-009",
-          "score": 4.49,
+          "score": 4.47,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -3588,17 +4151,6 @@
             "method-survey-sem"
           ],
           "reason": "共涉「AI素养与伦理」 · 同用「问卷实证 / SEM / KANO-QFD」"
-        },
-        {
-          "id": "doi-10-1002-asi-70124",
-          "score": 3.04,
-          "relation_type": "bilingual_bridge",
-          "is_bilingual_bridge": true,
-          "shared_concepts": [
-            "ai-literacy"
-          ],
-          "shared_methods": [],
-          "reason": "共涉「AI素养与伦理」"
         }
       ]
     },
@@ -3684,8 +4236,20 @@
           "reason": "共涉「图书馆服务转型」「AI素养与伦理」"
         },
         {
+          "id": "doi-10-47989-ir31263101",
+          "score": 4.68,
+          "relation_type": "concept_cluster",
+          "is_bilingual_bridge": false,
+          "shared_concepts": [
+            "library-transform",
+            "ai-literacy"
+          ],
+          "shared_methods": [],
+          "reason": "共涉「图书馆服务转型」「AI素养与伦理」"
+        },
+        {
           "id": "doi-10-15941-j-cnki-issn1001-0424-2026-11-009",
-          "score": 4.14,
+          "score": 4.12,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -3695,17 +4259,6 @@
             "method-survey-sem"
           ],
           "reason": "共涉「AI素养与伦理」 · 同用「问卷实证 / SEM / KANO-QFD」"
-        },
-        {
-          "id": "doi-10-1002-asi-70124",
-          "score": 3.89,
-          "relation_type": "concept_cluster",
-          "is_bilingual_bridge": false,
-          "shared_concepts": [
-            "ai-literacy"
-          ],
-          "shared_methods": [],
-          "reason": "共涉「AI素养与伦理」"
         }
       ]
     },
@@ -3769,7 +4322,7 @@
       "related": [
         {
           "id": "doi-10-1108-jd-03-2026-0132",
-          "score": 6.97,
+          "score": 7.13,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -3782,8 +4335,21 @@
           "reason": "共涉「图书馆服务转型」「AI治理与风险」 · 同用「系统综述 / 案例与框架建构」"
         },
         {
+          "id": "doi-10-47989-ir31263101",
+          "score": 4.61,
+          "relation_type": "concept_cluster",
+          "is_bilingual_bridge": false,
+          "shared_concepts": [
+            "library-transform"
+          ],
+          "shared_methods": [
+            "method-review-framework"
+          ],
+          "reason": "共涉「图书馆服务转型」 · 同用「系统综述 / 案例与框架建构」"
+        },
+        {
           "id": "doi-10-13366-j-dik-2026-05-006",
-          "score": 3.99,
+          "score": 4.12,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -3796,20 +4362,7 @@
         },
         {
           "id": "doi-10-16603-j-issn1002-1027-2026-06-004",
-          "score": 3.73,
-          "relation_type": "bilingual_bridge",
-          "is_bilingual_bridge": true,
-          "shared_concepts": [
-            "library-transform"
-          ],
-          "shared_methods": [
-            "method-review-framework"
-          ],
-          "reason": "共涉「图书馆服务转型」 · 同用「系统综述 / 案例与框架建构」"
-        },
-        {
-          "id": "p-efpzl3",
-          "score": 3.73,
+          "score": 3.76,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -3880,7 +4433,7 @@
       "related": [
         {
           "id": "doi-10-1515-jdis-2026-0102",
-          "score": 8.2,
+          "score": 8.47,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -3895,7 +4448,7 @@
         },
         {
           "id": "doi-10-1162-qss-a-506",
-          "score": 4.75,
+          "score": 4.89,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -3909,7 +4462,7 @@
         },
         {
           "id": "p-e0b81c",
-          "score": 4.32,
+          "score": 4.46,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -3922,7 +4475,7 @@
         },
         {
           "id": "p-tbkrx2",
-          "score": 3.3,
+          "score": 3.43,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -3998,7 +4551,7 @@
       "related": [
         {
           "id": "doi-10-16603-j-issn1002-1027-2026-06-004",
-          "score": 6.28,
+          "score": 6.44,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -4012,7 +4565,7 @@
         },
         {
           "id": "doi-10-13366-j-dik-2026-05-006",
-          "score": 6.17,
+          "score": 6.31,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -4027,7 +4580,7 @@
         },
         {
           "id": "p-2wg06h",
-          "score": 5.07,
+          "score": 5.21,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -4040,8 +4593,8 @@
           "reason": "共涉「智能体协同」 · 同用「多智能体系统与仿真验证」"
         },
         {
-          "id": "doi-10-1108-jd-03-2026-0132",
-          "score": 4.67,
+          "id": "doi-10-47989-ir31263101",
+          "score": 4.69,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -4117,7 +4670,7 @@
       "related": [
         {
           "id": "p-5yen64",
-          "score": 8.2,
+          "score": 8.47,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -4132,7 +4685,7 @@
         },
         {
           "id": "doi-10-1162-qss-a-506",
-          "score": 5.6,
+          "score": 5.74,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -4146,7 +4699,7 @@
         },
         {
           "id": "p-e0b81c",
-          "score": 4.32,
+          "score": 4.46,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -4159,7 +4712,7 @@
         },
         {
           "id": "p-tbkrx2",
-          "score": 2.95,
+          "score": 3.08,
           "relation_type": "bilingual_bridge",
           "is_bilingual_bridge": true,
           "shared_concepts": [
@@ -4234,7 +4787,7 @@
       "related": [
         {
           "id": "doi-10-1108-jd-05-2026-0311",
-          "score": 7.21,
+          "score": 7.33,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
@@ -4276,7 +4829,7 @@
         },
         {
           "id": "doi-10-1002-asi-70104",
-          "score": 4.32,
+          "score": 4.46,
           "relation_type": "concept_cluster",
           "is_bilingual_bridge": false,
           "shared_concepts": [
